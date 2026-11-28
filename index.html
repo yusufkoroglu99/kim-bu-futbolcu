@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kim Bu Futbolcu? – Ücretsiz Futbolcu Tahmin Oyunu</title>
+<meta name="description" content="Büyük 4 lig ve Süper Lig yıldızlarından gizli futbolcuyu 8 tahminde bul. Kulüp, uyruk, mevki, yaş ve forma numarası ipuçlarıyla ücretsiz Türkçe futbolcu tahmin oyunu.">
+<!-- ADSENSE (1/3): AdSense onaylandığında script’i BURAYA elle yapıştırmayın.
+     Aşağıdaki JS bölümünde ADSENSE_CLIENT değişkenine "ca-pub-XXXXXXXXXXXXXXXX" yazın;
+     script yalnızca kullanıcı reklam çerezlerine onay verdiyse otomatik yüklenir.
+     (Google’ın doğrulama kodunu zorunlu olarak <head> içine koymanız istenirse şu satırı ekleyin:
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> ) -->
+<style>
+:root{--bg:#0c1410;--panel:#142019;--panel2:#1b2c22;--line:#27402f;--tx:#e9f3ec;--mu:#8fa798;--gr:#1f9d55;--grt:#fff;--am:#d99a1c;--amt:#1a1200;--gy:#3a4640;--gyt:#c4d0c8;--ac:#7CFFB0;--ac2:#0c1410;--bad:#e5534b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef4ef;--panel:#fff;--panel2:#e3ede6;--line:#c6d6cb;--tx:#10201a;--mu:#53695d;--gy:#cfd8d2;--gyt:#34443b;--ac:#0e7a43;--ac2:#fff;color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef4ef;--panel:#fff;--panel2:#e3ede6;--line:#c6d6cb;--tx:#10201a;--mu:#53695d;--gy:#cfd8d2;--gyt:#34443b;--ac:#0e7a43;--ac2:#fff;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Barlow Condensed","Arial Narrow",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;min-height:100vh;background-image:repeating-linear-gradient(90deg,transparent 0 79px,rgba(127,255,176,.035) 79px 80px)}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+h1{font-size:clamp(28px,6vw,40px);margin:0;letter-spacing:.5px;font-weight:800;line-height:1}
+h1 small{display:block;font-size:15px;font-weight:500;color:var(--mu);letter-spacing:0;margin-top:4px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--ac);color:var(--ac2);font-size:16px}
+.btn.alt{background:var(--panel2);color:var(--tx);border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.dots{display:flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--panel2);border:1px solid var(--line)}
+.dot.used{background:var(--bad);border-color:var(--bad)}
+.dot.win{background:var(--gr);border-color:var(--gr)}
+.stat{margin-left:auto;color:var(--mu);font-size:15px}
+.search{position:relative;margin-bottom:14px}
+.search input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--tx)}
+.search input:focus{border-color:var(--ac)}
+.list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--panel);border:1px solid var(--line);border-radius:12px;z-index:20;max-height:320px;overflow:auto;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.opt{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+.opt:last-child{border:0}
+.opt.on,.opt:hover{background:var(--panel2)}
+.opt span{color:var(--mu);font-size:15px}
+.scroll{overflow-x:auto;margin-bottom:16px}
+.grid{min-width:560px;display:grid;grid-template-columns:1.5fr 1.3fr 1fr .8fr .7fr .7fr;gap:5px}
+.hd{color:var(--mu);font-size:14px;padding:0 4px 2px;font-weight:600}
+.c{border-radius:8px;padding:9px 6px;text-align:center;font-weight:700;display:flex;flex-direction:column;justify-content:center;min-height:52px;line-height:1.15;animation:pop .35s ease both}
+.c small{font-weight:500;font-size:12px;opacity:.85}
+.c.n{background:var(--panel2);text-align:left;padding-left:10px}
+.g{background:var(--gr);color:var(--grt)}.a{background:var(--am);color:var(--amt)}.x{background:var(--gy);color:var(--gyt)}
+.arr{font-size:20px;margin-left:4px}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.c{animation:none}}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:18px;border:1px dashed var(--line);border-radius:10px}
+.file{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.file h2{margin:0 0 10px;font-size:20px}
+.file ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.file li{background:var(--panel2);border-left:4px solid var(--ac);border-radius:6px;padding:9px 12px;animation:pop .35s ease both}
+.file li b{color:var(--ac);margin-right:6px}
+.file li.lock{border-left-color:var(--line);color:var(--mu);font-style:italic;background:transparent;border:1px dashed var(--line)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov.show{display:flex}
+.modal{background:var(--panel);border:2px solid var(--line);border-radius:16px;max-width:440px;width:100%;padding:22px;text-align:center}
+.modal.w{border-color:var(--gr)}.modal.l{border-color:var(--bad)}
+.modal h2{margin:0 0 4px;font-size:30px}
+.modal .pn{font-size:34px;font-weight:800;color:var(--ac);margin:8px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 14px}
+.tags span{background:var(--panel2);border-radius:999px;padding:4px 12px;font-size:15px}
+.sum{color:var(--mu);margin:0 0 16px}
+.modal{max-height:92vh;overflow:auto}
+.btn.big{font-size:22px;padding:16px 44px;border-radius:14px}
+.hero{text-align:center;padding:30px 0 6px}
+.hero .ball{font-size:54px;line-height:1}
+.hero h1{font-size:clamp(38px,10vw,64px);margin:8px 0 6px}
+.hero p{max-width:560px;margin:0 auto 20px;color:var(--mu);font-size:19px;line-height:1.4}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card b{display:block;font-size:19px;margin-bottom:4px;color:var(--ac)}
+.card span{color:var(--mu);font-size:16px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+.chips span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:15px;color:var(--mu)}
+.chips b{color:var(--tx)}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.ad-slot{margin:34px auto;width:100%;max-width:100%;min-height:100px;border:1px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mu);font-size:14px;overflow:hidden;padding:8px;background:transparent}
+.ad-slot.rect{max-width:336px;min-height:250px;margin:26px auto 4px}
+.ad-slot ins{display:block;width:100%}
+.info{margin-top:30px}
+.info h2{font-size:24px;margin:26px 0 8px}
+.info p,.info li{color:var(--mu);line-height:1.5;font-size:17px}
+.info ul{padding-left:20px;margin:6px 0}
+.info details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.info summary{cursor:pointer;font-weight:700;color:var(--tx)}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--mu);font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-bottom:10px}
+footer a{color:var(--ac);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+.modal.doc{max-width:640px;text-align:left}
+.modal.doc h2{font-size:28px;margin-bottom:10px}
+.modal.doc h3{margin:16px 0 4px;font-size:19px;color:var(--ac)}
+.modal.doc p,.modal.doc li{color:var(--tx);line-height:1.5;font-size:16px;margin:4px 0}
+.modal.doc a{color:var(--ac)}
+.modal.doc .x{float:right}
+.cb{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:2px solid var(--ac);padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.cb[hidden]{display:none}
+.cb p{margin:0 auto 10px;max-width:860px;font-size:15px;line-height:1.4}
+.cb .btns{max-width:860px;margin:0 auto}
+.tg{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tg input{width:22px;height:22px;margin-top:2px;accent-color:#1f9d55}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="home" aria-label="Karşılama ekranı">
+<div class="hero"><div class="ball" aria-hidden="true">⚽</div>
+<h1>Kim Bu Futbolcu?</h1>
+<p>Hoş geldin! Gizli futbolcuyu 8 tahminde bul. Her yanlış tahminde renk ve oklarla yaklaşırsın, üstüne Oyuncu Dosyası’nda yeni bir ipucu açılır.</p>
+<div class="hbtns"><button class="btn big" id="play" type="button">Oyna</button></div></div>
+<div class="cards">
+<div class="card"><b>1. Tahmin et</b><span>Arama kutusuna bir futbolcu yaz, listeden seç.</span></div>
+<div class="card"><b>2. Renkleri oku</b><span>Yeşil tam eşleşme, sarı aynı lig, gri farklı demektir.</span></div>
+<div class="card"><b>3. Oklara bak</b><span>Yaş ve forma numarasında ↑ gizli oyuncunun daha büyük, ↓ daha küçük olduğunu gösterir.</span></div>
+<div class="card"><b>4. İpucu aç</b><span>Her yanlışta Oyuncu Dosyası’na yeni bir bilgi eklenir.</span></div>
+</div>
+<div class="chips" aria-label="Oturum istatistikleri"><span>Oynanan <b id="hP">0</b></span><span>Kazanılan <b id="hW">0</b></span><span>Seri <b id="hS">0</b></span><span>Havuz <b id="hN">0</b> oyuncu</span></div>
+<!-- ADSENSE (2/3) GİRİŞ EKRANI ALT REKLAMI: Yatay/duyarlı reklam birimi.
+     AdSense’te "Görüntülü reklam > Duyarlı" birimi oluşturun, birim numarasını (slot ID) aşağıdaki data-ad-unit değerine yazın.
+     ADSENSE_CLIENT dolu ve kullanıcı onay verdiyse reklam otomatik yüklenir, bu yer tutucu kaybolur.
+     Elle kod yapıştırmak isterseniz bu div’in içindeki yer tutucuyu silip AdSense’in verdiği <ins class="adsbygoogle"> kodunu koyun. -->
+<div class="ad-slot" data-ad-unit="" aria-label="Reklam alanı"><div class="ad-ph">Reklam alanı (yatay, duyarlı)</div></div>
+</section>
+<div id="game" hidden>
+<header>
+<h1>Kim Bu Futbolcu?<small>Büyük 4 lig ve yıldızlar · 8 tahmin hakkın var</small></h1>
+<div class="btns"><button class="btn alt" id="homeBtn" type="button">Ana Sayfa</button><button class="btn alt" id="skip" type="button">Yeni oyuncu</button></div>
+</header>
+<div class="bar"><div class="dots" id="dots" aria-label="Kalan haklar"></div><div id="left"></div><div class="stat" id="stat"></div></div>
+<div class="search">
+<input id="q" type="text" autocomplete="off" placeholder="Futbolcu veya kulüp adı yaz…" aria-label="Futbolcu ara">
+<div class="list" id="list" hidden></div>
+</div>
+<div class="scroll"><div class="grid" id="grid"></div></div>
+<section class="file"><h2>Oyuncu dosyası</h2><ol id="hints"></ol></section>
+<!-- ADSENSE (2/3) OYUN EKRANI ALT REKLAMI: footer’ın hemen üstünde yatay/duyarlı alan; yukarıdaki giriş reklamıyla aynı yöntemle doldurulur. -->
+<div class="ad-slot" data-ad-unit="" aria-label="Reklam alanı"><div class="ad-ph">Reklam alanı (yatay, duyarlı)</div></div>
+</div>
+<section class="info" aria-label="Oyun rehberi">
+<h2>Oyun kuralları</h2>
+<ul><li>Her turda havuzdan rastgele ve daha önce sorulmamış bir futbolcu seçilir; havuz bitene kadar aynı oyuncu tekrar gelmez.</li>
+<li>Toplam 8 tahmin hakkın var. Gizli oyuncuyu bulursan tur kazanılır, hakların biterse kaybedilir.</li>
+<li>Kulüp: aynı kulüp yeşil, aynı ligdeki başka kulüp sarı, farklı lig gridir. Uyruk ve mevki aynıysa yeşil, değilse gridir.</li>
+<li>Yaş ve forma numarası eşitse yeşildir; değilse ok, gizli oyuncunun değerinin büyük (↑) ya da küçük (↓) olduğunu söyler.</li></ul>
+<h2>Puan ve ipucu mantığı</h2>
+<p>Oyunda ayrı bir puan tablosu yok; başarıyı oturum istatistiklerinden izlersin: oynanan tur, kazanılan tur ve üst üste kazanma serisi. Her yanlış tahmin Oyuncu Dosyası’nda yeni bir ipucu açar (en fazla 7). Ne kadar az tahminde bilirsen o kadar az ipucuna ihtiyaç duymuş olursun. İpuçları önce oyuncunun kariyerinden bir ayrıntı verir, sonra isim uzunluğu, soyadı harfi, doğum yılı aralığı, lig ve baş harfler gibi daha doğrudan bilgilere geçer.</p>
+<h2>Sıkça sorulan sorular</h2>
+<details><summary>Oyun ücretsiz mi, üyelik gerekiyor mu?</summary><p>Tamamen ücretsizdir ve üyelik istemez. Site reklamlarla desteklenebilir.</p></details>
+<details><summary>Hangi oyuncular havuzda?</summary><p>Premier Lig, La Liga, Serie A, Ligue 1, Bundesliga ve Süper Lig’den seçilmiş 90’a yakın güncel yıldız futbolcu yer alır.</p></details>
+<details><summary>Kulüp, yaş veya forma numarası yanlış görünüyor, ne yapmalıyım?</summary><p>Transferler hızlı değiştiği için bazı bilgiler güncelliğini yitirmiş olabilir. İletişim sayfasındaki e-posta adresinden bildirirsen düzeltiriz.</p></details>
+<details><summary>İstatistiklerim kaydediliyor mu?</summary><p>İstatistikler yalnızca açık sekmede, oturum süresince tutulur. Sayfayı yenilediğinde sıfırlanır. Tarayıcında yalnızca çerez tercihin saklanır.</p></details>
+<details><summary>Tahmin listesinde istediğim oyuncuyu bulamıyorum.</summary><p>Aramayı oyuncunun soyadıyla veya kulübüyle dene; aksanlı harfler fark etmez. Oyuncu havuzda yoksa İletişim sayfasından önerebilirsin.</p></details>
+</section>
+<footer>
+<nav aria-label="Alt menü"><a href="#" data-doc="gizlilik">Gizlilik Politikası</a><a href="#" data-doc="cerez">Çerez Politikası</a><a href="#" data-doc="kosullar">Kullanım Koşulları</a><a href="#" data-doc="hakkinda">Hakkında</a><a href="#" data-doc="iletisim">İletişim</a><a href="#" data-doc="cerezayar">Çerez Ayarları</a></nav>
+<div>© 2026 Kim Bu Futbolcu? · Yusuf Köroğlu tarafından yönetilen kişisel bir projedir. Resmî olarak hiçbir futbol kulübü, lig veya oyuncuyla bağlantılı değildir.</div>
+</footer>
+</div>
+<div class="cb" id="cb" role="region" aria-label="Çerez bilgilendirmesi" hidden>
+<p>Bu site, oyunun çalışması için zorunlu çerezleri ve onay vermen halinde Google AdSense gibi üçüncü taraf reklam çerezlerini kullanır. Ayrıntılar için <a href="#" data-doc="cerez" style="color:var(--ac)">Çerez Politikası</a> ve <a href="#" data-doc="gizlilik" style="color:var(--ac)">Gizlilik Politikası</a> sayfalarına bakabilirsin.</p>
+<div class="btns"><button class="btn" id="cAll" type="button">Tümünü Kabul Et</button><button class="btn alt" id="cNec" type="button">Yalnızca Zorunlu Çerezler</button><button class="btn alt" id="cPref" type="button">Tercihleri Yönet</button></div></div>
+<div class="ov" id="lg"><div class="modal doc" role="dialog" aria-modal="true" aria-labelledby="lgT"><button class="btn alt x" id="lgX" type="button">Kapat</button><h2 id="lgT"></h2><div id="lgB"></div></div></div>
+<div class="ov" id="pm"><div class="modal doc" role="dialog" aria-modal="true" aria-labelledby="pmT"><h2 id="pmT">Çerez tercihleri</h2>
+<div class="tg"><label for="pNec"><b>Zorunlu</b><br>Çerez tercihinin hatırlanması ve sitenin temel işleyişi için gerekir. Kapatılamaz.</label><input type="checkbox" id="pNec" checked disabled></div>
+<div class="tg"><label for="pAds"><b>Reklam</b><br>Google AdSense ve ortakları tarafından reklam gösterimi, kişiselleştirme ve ölçüm için kullanılır.</label><input type="checkbox" id="pAds"></div>
+<div class="tg"><label for="pAn"><b>Analitik</b><br>Sitenin nasıl kullanıldığını anonim olarak ölçmeye yarar. Şu an etkin bir analitik aracı yoktur.</label><input type="checkbox" id="pAn"></div>
+<div class="btns" style="margin-top:16px"><button class="btn" id="pSave" type="button">Tercihlerimi Kaydet</button><button class="btn alt" id="pAll" type="button">Tümünü Kabul Et</button><button class="btn alt" id="pX" type="button">Vazgeç</button></div></div></div>
+<div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true">
+<h2 id="mt"></h2><div class="pn" id="mn"></div><div class="tags" id="mg"></div><p class="sum" id="ms"></p>
+<button class="btn" id="again" type="button">Yeni rastgele oyuncu</button>
+<!-- ADSENSE (3/3) EL SONU REKLAMI: Dikdörtgen/duyarlı alan (ör. 300x250 veya 336x280). Slot ID’yi data-ad-unit’e yazın. -->
+<div class="ad-slot rect" data-ad-unit="" aria-label="Reklam alanı"><div class="ad-ph">Reklam alanı (dikdörtgen)</div></div></div></div>
+<script>
+const YEAR=2026,MAX=8;
+const LEAGUES={"Premier Lig":["Manchester City","Liverpool","Arsenal","Chelsea","Manchester United","Tottenham","Newcastle","Aston Villa","Nottingham Forest","West Ham","Sunderland"],
+"La Liga":["Real Madrid","Barcelona","Atlético Madrid","Real Sociedad","Athletic Club"],
+"Serie A":["Inter","Milan","Juventus","Napoli","Roma","Atalanta"],
+"Ligue 1":["PSG","Marseille","Lyon"],"Bundesliga":["Bayern Münih"],"Süper Lig":["Galatasaray","Trabzonspor"]};
+const leagueOf={};for(const l in LEAGUES)LEAGUES[l].forEach(c=>leagueOf[c]=l);
+// ad|kulüp|uyruk|mevki|doğum yılı|forma|ipucu1|ipucu2
+const RAW=[
+"Erling Haaland|Manchester City|Norveç|FV|2000|9|Babası da bir dönem Premier Lig’de forma giymiş eski bir futbolcu.|Kariyerine Molde’de başladı, sonra Salzburg ve Dortmund’da oynadı.",
+"Mohamed Salah|Liverpool|Mısır|FV|1992|11|Kariyerinde Roma ve Fiorentina formaları da giydi.|Daha önce Chelsea’de kısa bir dönem geçirdi.",
+"Bukayo Saka|Arsenal|İngiltere|FV|2001|7|Yetiştiği kulüpte A takıma çıkan bir altyapı ürünü.|Nijerya kökenli ve sağ kanatta oynar.",
+"Cole Palmer|Chelsea|İngiltere|OS|2002|10|Manchester City altyapısından yetişti.|Penaltı atışlarındaki soğukkanlılığıyla tanınır.",
+"Bruno Fernandes|Manchester United|Portekiz|OS|1994|8|Sporting CP ve Udinese formalarını da giydi.|Kaptan olarak asist ve penaltı istatistikleriyle öne çıkar.",
+"Harry Kane|Bayern Münih|İngiltere|FV|1993|9|Tottenham’ın tüm zamanların en golcü ismi.|Ligi Bayern’de ilk sezonunda rekor golle bitirdi.",
+"Virgil van Dijk|Liverpool|Hollanda|DF|1991|4|Southampton ve Celtic formalarını da giydi.|Milli takımında kaptanlık yapıyor.",
+"Rodri|Manchester City|İspanya|OS|1996|16|2024 Ballon d’Or ödülünü kazandı.|Atlético Madrid’den transfer oldu.",
+"Phil Foden|Manchester City|İngiltere|OS|2000|47|Stockport doğumlu, kulübün altyapısında yetişti.|Forması sıra dışı bir numara taşıyor.",
+"Martin Ødegaard|Arsenal|Norveç|OS|1998|8|Çok genç yaşta Real Madrid’e transfer olmuştu.|Takımının kaptanı ve oyun kurucusu.",
+"Declan Rice|Arsenal|İngiltere|OS|1999|41|West Ham’de kaptanlık yaptı.|Gençken Chelsea altyapısındaydı, İrlanda’yı da temsil etmişti.",
+"Alexander Isak|Liverpool|İsveç|FV|1999|9|Newcastle’dan çok yüksek bir bedelle ayrıldı.|Real Sociedad ve Dortmund’da da oynadı.",
+"Bryan Mbeumo|Manchester United|Kamerun|FV|1999|19|Brentford’dan yüksek bir bedelle geldi.|Fransa doğumlu, Troyes altyapısından çıktı.",
+"Vinícius Júnior|Real Madrid|Brezilya|FV|2000|7|Flamengo altyapısından yetişti.|Sol kanatta dripling ve hızıyla bilinir.",
+"Jude Bellingham|Real Madrid|İngiltere|OS|2003|5|Birmingham City ve Dortmund’da oynadı.|Real Madrid’e geldiği ilk sezonda La Liga’da çok gol attı.",
+"Kylian Mbappé|Real Madrid|Fransa|FV|1998|10|Monaco ve PSG formalarını giydi.|2018 Dünya Kupası şampiyonu.",
+"Lamine Yamal|Barcelona|İspanya|FV|2007|10|Çok genç yaşta A takıma çıkan La Masia ürünü.|Euro 2024’te turnuvanın en iyi genç oyuncusu seçildi.",
+"Robert Lewandowski|Barcelona|Polonya|FV|1988|9|Dortmund ve Bayern’de gol krallığı yaşadı.|Milli takımının tüm zamanlar en golcü ismi.",
+"Pedri|Barcelona|İspanya|OS|2002|8|Las Palmas’tan Barcelona’ya transfer oldu.|Canarias Adaları doğumlu.",
+"Raphinha|Barcelona|Brezilya|FV|1996|11|Leeds United ve Rennes’te de forma giydi.|Sporting ve Vitória Guimarães’te de oynadı.",
+"Marc-André ter Stegen|Barcelona|Almanya|KL|1992|1|Mönchengladbach’tan Barcelona’ya geldi.|Oyun kurulumundaki ayak becerisiyle tanınır.",
+"Federico Valverde|Real Madrid|Uruguay|OS|1998|8|Bir sezon Deportivo Alavés’te kiralık oynadı.|Peñarol altyapısından yetişti.",
+"Thibaut Courtois|Real Madrid|Belçika|KL|1992|1|Chelsea ve Atlético Madrid’de de kaleyi korudu.|Kariyerine Genk’te başladı.",
+"Julián Álvarez|Atlético Madrid|Arjantin|FV|2000|19|Manchester City’den ayrılarak geldi.|River Plate altyapısından yetişti.",
+"Jan Oblak|Atlético Madrid|Slovenya|KL|1993|13|Benfica’dan Atlético’ya transfer oldu.|Uzun yıllardır takımının ilk kalecisi.",
+"Koke|Atlético Madrid|İspanya|OS|1992|6|Atlético altyapısından yetişti, kaptanlık yapıyor.|Atlético’nun tüm zamanlar en çok maça çıkan isimlerinden.",
+"Lautaro Martínez|Inter|Arjantin|FV|1997|10|Racing Club’dan Avrupa’ya geldi.|Takımının kaptanı.",
+"Nicolò Barella|Inter|İtalya|OS|1997|23|Cagliari’den Inter’e transfer oldu.|Box-to-box oynayan bir orta saha.",
+"Alessandro Bastoni|Inter|İtalya|DF|1999|95|Atalanta altyapısından yetişti.|Sol ayaklı bir stoper.",
+"Marcus Thuram|Inter|Fransa|FV|1997|9|Babası da Fransa milli takımında oynadı.|Mönchengladbach’tan Inter’e geldi.",
+"Hakan Çalhanoğlu|Inter|Türkiye|OS|1994|20|Milan, Leverkusen ve Hamburg’da oynadı.|Duran top ve uzaktan şutlarıyla bilinir.",
+"Rafael Leão|Milan|Portekiz|FV|1999|10|Lille ve Sporting CP’de de oynadı.|Sol kanattaki hızıyla bilinir.",
+"Christian Pulisic|Milan|ABD|FV|1998|11|Dortmund ve Chelsea formalarını da giydi.|Milli takımının en tanınan ismi.",
+"Mike Maignan|Milan|Fransa|KL|1995|16|Lille’den Milan’a transfer oldu.|Kariyerine PSG altyapısında başladı.",
+"Kenan Yıldız|Juventus|Türkiye|FV|2005|10|Bayern Münih altyapısından ayrıldı.|Juventus’ta 10 numarayı taşıyan genç yıldız.",
+"Dušan Vlahović|Juventus|Sırbistan|FV|2000|9|Fiorentina’dan Juventus’a geçti.|Kariyerine Partizan’da başladı.",
+"Paulo Dybala|Roma|Arjantin|FV|1993|21|Palermo ve Juventus’ta da oynadı.|Instituto altyapısından yetişti.",
+"Scott McTominay|Napoli|İskoçya|OS|1996|8|Manchester United altyapısından yetişti.|Napoli’nin Serie A şampiyonluğunda önemli rol oynadı.",
+"Kevin De Bruyne|Napoli|Belçika|OS|1991|11|Uzun yıllar Premier Lig’de asist rekorları kırdı.|Wolfsburg ve Genk’te de oynadı.",
+"Ademola Lookman|Atalanta|Nijerya|FV|1997|11|Europa League finalinde hat-trick yaptı.|Everton, Leicester ve RB Leipzig’de de oynadı.",
+"Khvicha Kvaratskhelia|PSG|Gürcistan|FV|2001|7|Napoli’de Serie A şampiyonluğu yaşadı.|Rubin Kazan’da da forma giydi.",
+"Ousmane Dembélé|PSG|Fransa|FV|1997|10|Rennes, Dortmund ve Barcelona formalarını giydi.|2025 Ballon d’Or ödülünü kazandı.",
+"Achraf Hakimi|PSG|Fas|DF|1998|2|Real Madrid altyapısından yetişti, Inter’de oynadı.|Sağ bekte hızıyla tanınır.",
+"Vitinha|PSG|Portekiz|OS|2000|17|Porto ve Wolverhampton’da da forma giydi.|Takımın orta saha pasör oyuncusu.",
+"Gianluigi Donnarumma|Manchester City|İtalya|KL|1999|25|Milan ve PSG formalarını giydi.|Euro 2020 turnuvasının en iyi oyuncusu seçildi.",
+"Florian Wirtz|Liverpool|Almanya|OS|2003|7|Bayer Leverkusen’den yüksek bir bedelle geldi.|Leverkusen’in tarihi şampiyonluğunda başrol oynadı.",
+"Jamal Musiala|Bayern Münih|Almanya|OS|2003|42|Gençken Chelsea altyapısında oynadı.|İngiltere doğumlu, Almanya’yı seçti.",
+"Joshua Kimmich|Bayern Münih|Almanya|OS|1995|6|RB Leipzig ve Stuttgart altyapısında da yer aldı.|Hem sağ bek hem defansif orta saha oynayabilir.",
+"Michael Olise|Bayern Münih|Fransa|FV|2001|17|Crystal Palace’tan Bayern’e transfer oldu.|Sol ayağıyla sağ kanatta oynar.",
+"Luis Díaz|Bayern Münih|Kolombiya|FV|1997|14|Porto ve Liverpool’da forma giydi.|Copa América’da gol kralı oldu.",
+"Serge Gnabry|Bayern Münih|Almanya|FV|1995|7|Arsenal altyapısında yetişti.|Werder Bremen’de de forma giydi.",
+"Manuel Neuer|Bayern Münih|Almanya|KL|1986|1|Schalke altyapısından yetişti.|Süpürücü kaleci tarzını popülerleştirdi.",
+"Jeremie Frimpong|Liverpool|Hollanda|DF|2000|30|Celtic ve Leverkusen’de de oynadı.|Manchester City altyapısından yetişti.",
+"Mauro Icardi|Galatasaray|Arjantin|FV|1993|9|Inter ve PSG’de forma giydi.|Sampdoria’da gol krallığı yaşadı.",
+"Victor Osimhen|Galatasaray|Nijerya|FV|1998|45|Napoli’de Serie A gol kralı oldu.|Lille ve Charleroi’de de oynadı.",
+"Barış Alper Yılmaz|Galatasaray|Türkiye|FV|2000|53|Galatasaray altyapısından yetişti.|Kanatta güçlü fiziğiyle öne çıkar.",
+"Arda Güler|Real Madrid|Türkiye|OS|2005|15|Fenerbahçe altyapısından yetişti.|Sol ayağıyla yaratıcı paslar yapar.",
+"Ferdi Kadıoğlu|Brighton|Türkiye|DF|1999|24|Fenerbahçe’den Brighton’a geçti.|Hollanda’da doğdu.",
+"Uğurcan Çakır|Trabzonspor|Türkiye|KL|1996|1|Kariyerinin büyük kısmını bordo-mavi formayla geçirdi.|Trabzonspor altyapısından yetişti.",
+"Dominik Szoboszlai|Liverpool|Macaristan|OS|2000|8|RB Leipzig ve RB Salzburg’da oynadı.|Milli takımının kaptanı.",
+"Alexis Mac Allister|Liverpool|Arjantin|OS|1998|10|Brighton’dan Liverpool’a transfer oldu.|2022 Dünya Kupası şampiyonu.",
+"Ryan Gravenberch|Liverpool|Hollanda|OS|2002|38|Ajax ve Bayern formalarını giydi.|Çok genç yaşta Ajax A takımına çıktı.",
+"Alisson Becker|Liverpool|Brezilya|KL|1992|1|Roma ve Internacional’de de oynadı.|Kardeşi de kaleci.",
+"Trent Alexander-Arnold|Real Madrid|İngiltere|DF|1998|12|Liverpool altyapısından yetişti.|Sağ bekten uzun ve isabetli paslarıyla tanınır.",
+"Gabriel Magalhães|Arsenal|Brezilya|DF|1997|6|Lille’den Arsenal’e geldi.|Duran top gollerinde etkili bir stoper.",
+"William Saliba|Arsenal|Fransa|DF|2001|2|Saint-Étienne altyapısından yetişti.|Marsilya’da kiralık oynadı.",
+"Viktor Gyökeres|Arsenal|İsveç|FV|1998|14|Sporting CP’de çok sayıda gol attı.|Coventry City’de de forma giydi.",
+"Kai Havertz|Arsenal|Almanya|FV|1999|29|Leverkusen ve Chelsea’de de oynadı.|Chelsea’de Şampiyonlar Ligi finalinde golü attı.",
+"Eberechi Eze|Arsenal|İngiltere|OS|1998|10|Crystal Palace’tan Arsenal’e geldi.|QPR altyapısında yer aldı.",
+"Enzo Fernández|Chelsea|Arjantin|OS|2001|8|Benfica’dan Chelsea’ye transfer oldu.|2022 Dünya Kupası’nda turnuvanın en iyi genç oyuncusu seçildi.",
+"Moisés Caicedo|Chelsea|Ekvador|OS|2001|25|Brighton’dan Chelsea’ye çok yüksek bedelle geldi.|Independiente del Valle altyapısından çıktı.",
+"João Pedro|Chelsea|Brezilya|FV|2001|20|Brighton ve Watford’da forma giydi.|Fluminense altyapısından yetişti.",
+"Alejandro Garnacho|Chelsea|Arjantin|FV|2004|49|Manchester United altyapısında yetişti.|Madrid doğumlu bir kanat oyuncusu.",
+"Marcus Rashford|Barcelona|İngiltere|FV|1997|14|Manchester United altyapısından yetişti.|Aston Villa’da da forma giydi.",
+"Matheus Cunha|Manchester United|Brezilya|FV|1999|10|Wolverhampton’dan transfer oldu.|Leipzig ve Atlético Madrid’de de oynadı.",
+"James Maddison|Tottenham|İngiltere|OS|1996|10|Leicester City’den transfer oldu.|Norwich City’de gelişti.",
+"Cristian Romero|Tottenham|Arjantin|DF|1998|17|Atalanta ve Juventus’ta da oynadı.|2022 Dünya Kupası şampiyonu.",
+"Bernardo Silva|Manchester City|Portekiz|OS|1994|20|Monaco ve Benfica’da da oynadı.|Takımın en çok koşan isimlerinden.",
+"Rúben Dias|Manchester City|Portekiz|DF|1997|3|Benfica’dan City’ye geldi.|Birçok sezon Premier Lig’de yılın savunmacısı seçildi.",
+"Joško Gvardiol|Manchester City|Hırvatistan|DF|2002|24|RB Leipzig’den transfer oldu.|Dinamo Zagreb altyapısından yetişti.",
+"Ollie Watkins|Aston Villa|İngiltere|FV|1995|11|Brentford ve Exeter City’de de oynadı.|Euro 2024’te yarı finalde kritik bir gol attı.",
+"Emiliano Martínez|Aston Villa|Arjantin|KL|1992|23|Arsenal’de uzun yıllar yedek kalecilik yaptı.|2022 Dünya Kupası’nda Altın Eldiven aldı.",
+"Morgan Rogers|Aston Villa|İngiltere|OS|2002|27|Bournemouth ve Middlesbrough’da kiralık oynadı.|West Bromwich altyapısından yetişti.",
+"Chris Wood|Nottingham Forest|Yeni Zelanda|FV|1991|11|Leicester, Burnley ve Newcastle’da forma giydi.|Milli takımının tüm zamanlar en golcü ismi.",
+"Bruno Guimarães|Newcastle|Brezilya|OS|1997|39|Lyon’dan Newcastle’a transfer oldu.|Paranaense altyapısından çıktı.",
+"Jarrod Bowen|West Ham|İngiltere|FV|1996|20|Hull City’den West Ham’e geldi.|Avrupa Konferans Ligi’ni kazanan takımın golcüsü.",
+"Granit Xhaka|Sunderland|İsviçre|OS|1992|34|Arsenal, Leverkusen ve Mönchengladbach’ta oynadı.|Kosova kökenli.",
+"Nico Williams|Athletic Club|İspanya|FV|2002|10|Kardeşi de aynı kulüpte forma giyiyor.|Euro 2024’te şampiyon olan İspanya’nın sol kanadı.",
+"Mikel Oyarzabal|Real Sociedad|İspanya|FV|1997|10|Euro 2024 finalinde galibiyet golünü attı.|Real Sociedad’ın kaptanı.",
+"Takefusa Kubo|Real Sociedad|Japonya|FV|2001|14|Barcelona altyapısında yetişti.|Real Madrid ve Villarreal’de de oynadı.",
+"Désiré Doué|PSG|Fransa|FV|2005|14|Rennes altyapısından yetişti.|Şampiyonlar Ligi finalinde gol attı.",
+"Gonçalo Ramos|PSG|Portekiz|FV|2001|9|Benfica’dan PSG’ye transfer oldu.|2022 Dünya Kupası’nda hat-trick yaptı.",
+"Marquinhos|PSG|Brezilya|DF|1994|5|Corinthians ve Roma’da da oynadı.|PSG’nin kaptanı.",
+"Mason Greenwood|Marseille|İngiltere|FV|2001|10|Manchester United altyapısında yetişti.|Getafe’de kiralık oynadı.",
+"Alexandre Lacazette|Lyon|Fransa|FV|1991|10|Arsenal’de de forma giydi.|Kariyerine Lyon altyapısında başladı."
+];
+const P=RAW.map(s=>{const a=s.split("|");return{name:a[0],club:a[1],nat:a[2],pos:a[3],by:+a[4],age:YEAR-a[4],num:+a[5],h:[a[6],a[7]],league:leagueOf[a[1]]}});
+const POS={KL:"Kaleci",DF:"Defans",OS:"Orta saha",FV:"Forvet"};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").toLowerCase();
+const $=id=>document.getElementById(id);
+let secret,guesses,hints,over,sel=-1,matches=[];
+const seenPlayers=[];let wins=0,played=0,streak=0;
+
+function buildHints(p){
+  const parts=p.name.split(" "),last=parts[parts.length-1],dec=Math.floor(p.by/10)*10;
+  return[...p.h,
+    "Adı soyadı boşluklar hariç "+p.name.replace(/\s/g,"").length+" harften oluşuyor.",
+    "Soyadı “"+last[0].toUpperCase()+"” harfiyle başlıyor.",
+    "Doğum yılı "+dec+"–"+(dec+9)+" aralığında.",
+    "Oynadığı lig: "+p.league+".",
+    "Baş harfleri: "+parts.map(w=>w[0].toUpperCase()+".").join(" ")];
+}
+function newRound(){
+  let pool=P.map((_,i)=>i).filter(i=>!seenPlayers.includes(i));
+  if(!pool.length){const last=seenPlayers[seenPlayers.length-1];seenPlayers.length=0;pool=P.map((_,i)=>i).filter(i=>i!==last);}
+  const i=pool[Math.floor(Math.random()*pool.length)];
+  seenPlayers.push(i);secret=P[i];guesses=[];hints=buildHints(secret);over=false;
+  $("ov").classList.remove("show");$("q").value="";$("q").disabled=false;closeList();render();$("q").focus();
+}
+function cmp(g){
+  const club=g.club===secret.club?"g":g.league===secret.league?"a":"x";
+  const arr=(a,b)=>a===b?"":b>a?"↑":"↓";
+  return{club,nat:g.nat===secret.nat?"g":"x",pos:g.pos===secret.pos?"g":"x",
+    age:g.age===secret.age?"g":"x",ageA:arr(g.age,secret.age),num:g.num===secret.num?"g":"x",numA:arr(g.num,secret.num)};
+}
+function guess(i){
+  if(over)return;const g=P[i];if(guesses.includes(g))return;
+  guesses.push(g);$("q").value="";closeList();
+  if(g===secret){over=true;wins++;played++;streak++;render();return end(true);}
+  if(guesses.length>=MAX){over=true;played++;streak=0;render();return end(false);}
+  render();
+}
+function render(){
+  const wrong=guesses.filter(g=>g!==secret).length;
+  $("dots").innerHTML=Array.from({length:MAX},(_,i)=>`<i class="dot ${i<guesses.length?(over&&guesses[i]===secret?"win":"used"):""}"></i>`).join("");
+  $("left").textContent=(MAX-guesses.length)+" tahmin hakkı kaldı";
+  $("stat").textContent="Galibiyet "+wins+"/"+played+" · Seri "+streak+" · Havuz "+seenPlayers.length+"/"+P.length;
+  let h='<div class="hd">Oyuncu</div><div class="hd">Kulüp</div><div class="hd">Uyruk</div><div class="hd">Mevki</div><div class="hd">Yaş</div><div class="hd">Forma</div>';
+  if(!guesses.length)h+='<div class="empty">Henüz tahmin yok. Bir futbolcu seç ve renkleri oku.</div>';
+  for(let k=guesses.length-1;k>=0;k--){const g=guesses[k],c=cmp(g);
+    h+=`<div class="c n">${g.name}</div><div class="c ${c.club}">${g.club}<small>${g.league}</small></div><div class="c ${c.nat}">${g.nat}</div><div class="c ${c.pos}">${POS[g.pos]}</div><div class="c ${c.age}">${g.age}<span class="arr">${c.ageA}</span></div><div class="c ${c.num}">${g.num}<span class="arr">${c.numA}</span></div>`;}
+  $("grid").innerHTML=h;
+  let l="";
+  for(let i=0;i<hints.length&&i<MAX-1;i++){
+    l+=i<wrong||over&&i<wrong?`<li><b>İpucu ${i+1}</b>${hints[i]}</li>`:`<li class="lock">${i===wrong&&!over?"Bir sonraki yanlış tahminde yeni ipucu açılacak.":"Kilitli ipucu"}</li>`;
+  }
+  $("hints").innerHTML=l;homeStats();
+}
+function end(win){
+  const wrong=guesses.filter(g=>g!==secret).length;
+  $("modal").className="modal "+(win?"w":"l");
+  $("mt").textContent=win?"Tebrikler! Bildin 🎉":"Hakların bitti";
+  $("mn").textContent=secret.name;
+  $("mg").innerHTML=[secret.club,secret.league,secret.nat,POS[secret.pos],secret.age+" yaş","Forma "+secret.num].map(t=>`<span>${t}</span>`).join("");
+  $("ms").textContent=(win?guesses.length+" tahminde buldun":"8 tahminde bulamadın")+" · Açılan ipucu: "+wrong+"/"+(MAX-1)+" · Kalan hak: "+(MAX-guesses.length);
+  $("q").disabled=true;$("ov").classList.add("show");$("again").focus();
+}
+function closeList(){$("list").hidden=true;sel=-1;matches=[]}
+function search(){
+  const v=norm($("q").value.trim());if(!v)return closeList();
+  matches=P.map((p,i)=>i).filter(i=>!guesses.includes(P[i])&&(norm(P[i].name).includes(v)||norm(P[i].club).includes(v))).slice(0,8);
+  sel=matches.length?0:-1;drawList();
+}
+function drawList(){
+  const L=$("list");L.hidden=false;
+  L.innerHTML=matches.length?matches.map((i,k)=>`<div class="opt ${k===sel?"on":""}" role="option" tabindex="-1" data-i="${i}">${P[i].name}<span>${P[i].club}</span></div>`).join(""):'<div class="opt"><span>Eşleşen futbolcu bulunamadı.</span></div>';
+}
+$("q").addEventListener("input",search);
+$("q").addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"&&matches.length){e.preventDefault();sel=(sel+1)%matches.length;drawList();}
+  else if(e.key==="ArrowUp"&&matches.length){e.preventDefault();sel=(sel-1+matches.length)%matches.length;drawList();}
+  else if(e.key==="Enter"&&sel>=0){e.preventDefault();guess(matches[sel]);}
+  else if(e.key==="Escape")closeList();
+});
+$("list").addEventListener("mousedown",e=>{const o=e.target.closest(".opt[data-i]");if(o){e.preventDefault();guess(+o.dataset.i);}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))closeList()});
+$("skip").addEventListener("click",()=>{if(!over&&guesses.length){played++;streak=0}newRound()});
+$("again").addEventListener("click",newRound);
+
+/* ===== SİTE AYARLARI: yayınlamadan önce kendi bilgilerinle değiştir ===== */
+/* NOT: SITE.url içindeki [SITE_URL] ifadesi yayın sırasında gerçek alan adınla değiştirilmelidir (ör. "https://futbolcutahmin.com"). */
+const SITE={ad:"Kim Bu Futbolcu?",sahip:"Yusuf Köroğlu",mail:"gamesrio999@gmail.com",url:"https://[SITE_URL]",konum:"İstanbul, Türkiye",tarih:"28 Kasım 2026"};
+const ADSENSE_CLIENT=""; // AdSense onaylanınca: "ca-pub-XXXXXXXXXXXXXXXX"
+
+/* ===== Ekran geçişi ===== */
+function homeStats(){$("hP").textContent=played;$("hW").textContent=wins;$("hS").textContent=streak;$("hN").textContent=P.length}
+function show(v){$("home").hidden=v!=="home";$("game").hidden=v!=="game";window.scrollTo(0,0);homeStats()}
+$("play").addEventListener("click",()=>{show("game");if(!secret)newRound();else if(!over)$("q").focus()});
+$("homeBtn").addEventListener("click",()=>{$("ov").classList.remove("show");show("home")});
+$("ov").addEventListener("click",e=>{if(e.target===$("ov")&&over){$("ov").classList.remove("show");$("q").disabled=false}});
+
+/* ===== Çerez yönetimi ===== */
+const CK="kbf_consent";let consent=null,adsLoaded=false;
+function readC(){try{return JSON.parse(localStorage.getItem(CK))}catch(e){return null}}
+function saveC(ads,an){consent={necessary:true,ads:!!ads,analytics:!!an,t:Date.now()};try{localStorage.setItem(CK,JSON.stringify(consent))}catch(e){}
+  $("cb").hidden=true;$("pm").classList.remove("show");applyConsent()}
+function applyConsent(){
+  if(consent&&consent.ads)loadAds();
+  /* ANALİTİK: kullanmak istersen (ör. Google Analytics) kodunu yalnızca consent.analytics true iken buradan yükle. */
+}
+/* ADSENSE: yalnızca reklam onayı varsa ve ADSENSE_CLIENT doluysa script yüklenir, boş yuvalar doldurulur. */
+function loadAds(){
+  if(adsLoaded||!ADSENSE_CLIENT)return;adsLoaded=true;
+  const sc=document.createElement("script");sc.async=true;sc.crossOrigin="anonymous";
+  sc.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+ADSENSE_CLIENT;
+  document.head.appendChild(sc);
+  document.querySelectorAll(".ad-slot[data-ad-unit]").forEach(el=>{
+    const u=el.getAttribute("data-ad-unit");if(!u)return;
+    el.innerHTML='<ins class="adsbygoogle" data-ad-client="'+ADSENSE_CLIENT+'" data-ad-slot="'+u+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+    try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+  });
+}
+function openPrefs(){$("pAds").checked=!!(consent&&consent.ads);$("pAn").checked=!!(consent&&consent.analytics);$("pm").classList.add("show");$("pSave").focus()}
+$("cAll").addEventListener("click",()=>saveC(true,true));
+$("cNec").addEventListener("click",()=>saveC(false,false));
+$("cPref").addEventListener("click",openPrefs);
+$("pSave").addEventListener("click",()=>saveC($("pAds").checked,$("pAn").checked));
+$("pAll").addEventListener("click",()=>saveC(true,true));
+$("pX").addEventListener("click",()=>$("pm").classList.remove("show"));
+
+/* ===== Yasal sayfalar ===== */
+const DOCS={
+gizlilik:{t:"Gizlilik Politikası",h:`<p><i>Son güncelleme: ${SITE.tarih}</i></p>
+<h3>1. Site sorumlusu</h3><p>${SITE.ad} (“Site”), ${SITE.konum} merkezli olarak ${SITE.sahip} tarafından yürütülen kişisel ve bağımsız bir web projesidir (${SITE.url}). Bu politika, Siteyi kullanırken hangi verilerin işlenebileceğini ve haklarını açıklar. Veri sorumlusu ${SITE.sahip}’dur; gizlilik ve veri talepleri için <a href="mailto:${SITE.mail}">${SITE.mail}</a> adresine yazabilirsin.</p>
+<h3>2. Üyelik ve kişisel bilgiler</h3><p>Oyunu oynamak için ad, soyad, e-posta veya başka bir üyelik bilgisi girmen gerekmez. Site bir kayıt veya giriş sistemi sunmaz ve sunucusuna kişisel veri göndermeni istemez.</p>
+<h3>3. Tarayıcı yerel depolaması (localStorage)</h3><p>Site, tarayıcının yerel depolama alanını (localStorage) çerez tercihini hatırlamak için kullanır. Oyun ilerlemesi ve istatistikleri (oynanan tur, galibiyet, seri) için de kullanılabilir. Bu bilgiler yalnızca senin cihazında ve tarayıcında kalır; bize gönderilmez. Tarayıcı verilerini silerek bunları istediğin zaman temizleyebilirsin.</p>
+<h3>4. Reklamlar ve üçüncü taraf teknolojiler</h3><p>Site ileride Google AdSense gibi reklam servislerini etkinleştirebilir. Bu servisler etkinleştirildiğinde Google ve reklam ortakları; çerezler, reklam kimlikleri, IP adresi, tarayıcı ve cihaz bilgileri gibi verileri reklam gösterimi, kişiselleştirme, ölçüm ve kötüye kullanımı önleme amacıyla işleyebilir. Reklam çerezleri yalnızca sen çerez bandında “Tümünü Kabul Et” dersen veya Tercihleri Yönet bölümünde reklam çerezlerine izin verirsen çalıştırılır. Google’ın verileri nasıl kullandığı için <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>, reklam kişiselleştirme ayarların için <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> adresine bakabilirsin.</p>
+<h3>5. Hukuki sebep ve saklama</h3><p>Çerez tercihinin saklanması gibi zorunlu işlemler Sitenin çalışması için meşru menfaate, reklam ve analitik teknolojileri ise açık rızana dayanır. Rızanı dilediğin zaman sayfa altındaki Çerez Ayarları bağlantısından geri çekebilirsin. Yerel depolamadaki veriler sen silene kadar tarayıcında kalır. Bana e-postayla ilettiğin bilgiler yalnızca talebini yanıtlamak için kullanılır ve talep sonuçlandıktan sonra makul bir süre içinde silinir.</p>
+<h3>6. Haklarının kullanımı</h3><p>6698 sayılı KVKK’nın 11. maddesi uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme veya silme isteme ve itiraz etme haklarına sahipsin. Başvurularını <a href="mailto:${SITE.mail}">${SITE.mail}</a> adresine iletebilirsin.</p>
+<h3>7. Çocuklar</h3><p>Site 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamaz. Bir çocuğun veri paylaştığını düşünen ebeveynler benimle iletişime geçebilir.</p>
+<h3>8. Değişiklikler</h3><p>Bu politika Sitede yapılan değişikliklere göre güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır.</p>`},
+cerez:{t:"Çerez Politikası",h:`<p><i>Son güncelleme: ${SITE.tarih}</i></p>
+<h3>Çerez ve yerel depolama nedir?</h3><p>Çerezler ve localStorage gibi benzer teknolojiler, bir sitenin tarayıcında sakladığı küçük veri kayıtlarıdır. Siteyi hatırlamak, işlevleri çalıştırmak ve reklam göstermek gibi amaçlarla kullanılırlar.</p>
+<h3>Zorunlu ve işlevsel kayıtlar</h3><p>Sitenin çalışması için gerekli olan kayıtlardır ve onay gerektirmez. Çerez tercihin tarayıcının localStorage alanında “${CK}” adıyla saklanır; bu kayıt olmazsa çerez bandı her ziyarette yeniden görünür. Oyun ilerlemesi ve istatistikler gibi işlevsel veriler de localStorage’da tutulabilir. Bu kayıtlar yalnızca senin cihazında kalır ve reklam amacıyla kullanılmaz.</p>
+<h3>Analitik çerezler</h3><p>Ziyaretçi sayısı veya sayfa kullanımı gibi anonim istatistikleri ölçmeye yarar. Şu anda Sitede etkin bir analitik aracı yoktur. İleride eklenirse yalnızca onay verirsen çalışır.</p>
+<h3>Reklam çerezleri</h3><p>Google AdSense gibi reklam servisleri etkinleştirildiğinde Google ve ortakları reklam göstermek, ilgi alanlarına göre kişiselleştirmek, gösterim ve tıklamaları ölçmek ve kötüye kullanımı önlemek için kendi çerezlerini veya reklam kimliklerini yerleştirebilir. Bu çerezler yalnızca onayınla yüklenir. Ayrıntılar için <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">Google Çerez Politikası</a> ve <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">aboutads.info</a> sayfalarına bakabilirsin.</p>
+<h3>Tercihlerini nasıl yönetirsin?</h3><ul><li>İlk ziyarette çıkan çerez bandından “Tümünü Kabul Et”, “Yalnızca Zorunlu Çerezler” veya “Tercihleri Yönet” seçeneklerinden birini seçebilirsin. Seçimin localStorage’a kaydedilir.</li><li>Sayfanın altındaki <b>Çerez Ayarları</b> bağlantısından kararını istediğin zaman değiştirebilirsin.</li><li>Tarayıcı ayarlarından çerezleri ve site verilerini silebilirsin; bu durumda tercihin unutulur ve çerez bandı yeniden görünür.</li><li>Kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> adresinden kapatabilirsin.</li></ul>`},
+kosullar:{t:"Kullanım Koşulları",h:`<p><i>Son güncelleme: ${SITE.tarih}</i></p>
+<h3>1. Kabul</h3><p>Siteyi kullanarak bu koşulları kabul etmiş olursun. Kabul etmiyorsan lütfen Siteyi kullanma.</p>
+<h3>2. Hizmetin niteliği</h3><p>${SITE.ad}, ${SITE.sahip} tarafından yönetilen, eğlence ve futbol bilgisi odaklı, ücretsiz ve kişisel bir web uygulamasıdır. Hizmeti dilediğim zaman değiştirme, kesintiye uğratma veya sonlandırma hakkım saklıdır.</p>
+<h3>3. Verilerin niteliği</h3><p>Oyunda yer alan futbolcu, kulüp, uyruk, yaş ve forma numarası bilgileri bilgilendirme ve oyun amaçlıdır. Veriler elle derlenmiştir; transferler ve değişiklikler nedeniyle güncel veya eksiksiz olmayabilir. Doğruluk garantisi verilmez. Hata fark edersen <a href="mailto:${SITE.mail}">${SITE.mail}</a> adresine bildirebilirsin.</p>
+<h3>4. Fikri mülkiyet ve içerik kullanımı</h3><p>Sitenin yazılımı, tasarımı, oyun mantığı ve özgün metinleri ${SITE.sahip}’a aittir. Yazılım ve içerikler izinsiz kopyalanamaz, çoğaltılamaz, yeniden yayımlanamaz veya ticari amaçla kullanılamaz. Futbolcu, kulüp ve lig adları ilgili hak sahiplerine aittir; Site bunlarla resmî bir bağlantı veya sponsorluk ilişkisi içinde değildir. Hak sahibiysen ve bir içeriğin kaldırılmasını istiyorsan e-posta ile ulaşman yeterlidir.</p>
+<h3>5. Yasak kullanım</h3><p>Siteye zarar verecek, otomatik araçlarla aşırı istek gönderecek, güvenlik önlemlerini aşmaya çalışacak veya reklamlara yapay tıklama yapacak kullanımlar yasaktır.</p>
+<h3>6. Sorumluluk sınırı</h3><p>Site “olduğu gibi” sunulur. Yasaların izin verdiği ölçüde, Sitenin kullanımından, kesintilerinden veya verilerdeki hatalardan doğan dolaylı zararlardan sorumlu tutulamam. Reklamların içeriğinden ve bağlantı verilen üçüncü taraf sitelerden ilgili taraflar sorumludur.</p>
+<h3>7. Uygulanacak hukuk</h3><p>Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda İstanbul mahkemeleri ve icra daireleri yetkilidir.</p>`},
+hakkinda:{t:"Hakkında",h:`<p>${SITE.ad}, ${SITE.konum} merkezli ${SITE.sahip} tarafından geliştirilen ve yönetilen, kişisel ve bağımsız bir web projesidir (${SITE.url}). Eğlence ve futbol bilgisi odaklı, ücretsiz bir tarayıcı oyunudur.</p>
+<p>Fikir basit: gizli bir futbolcu seçilir, sen de 8 tahminde onu bulmaya çalışırsın. Her tahminde kulüp, uyruk, mevki, yaş ve forma numarası renklerle ve oklarla karşılaştırılır. Her yanlış tahminde ayrıca Oyuncu Dosyası’nda yeni bir ipucu açılır: eski bir kulüp, milli takım bilgisi ya da kariyerden bir ayrıntı gibi.</p>
+<p>Oyuncu havuzu Premier Lig, La Liga, Serie A, Ligue 1, Bundesliga ve Süper Lig’den yaklaşık 90 yıldız futbolcuyu kapsar ve zamanla genişletilir. Veriler bilgilendirme ve oyun amaçlıdır, elle derlenmiştir ve hatalı ya da güncel olmayan bilgiler içerebilir. Site, hiçbir kulüp, lig veya oyuncuyla resmî bağlantı içinde değildir.</p>
+<p>Siteyi ücretsiz tutmak için ileride reklam gösterilebilir. Reklam çerezleri her zaman senin onayına bağlıdır. Öneri ve hata bildirimlerin için <a href="mailto:${SITE.mail}">${SITE.mail}</a>.</p>`},
+iletisim:{t:"İletişim",h:`<p>${SITE.ad}, ${SITE.sahip} tarafından kişisel bir proje olarak yönetilmektedir. Konum: ${SITE.konum}.</p>
+<p>Oyunla ilgili öneri, hata bildirimi, telif talebi veya gizlilik ve kişisel veri talepleri için doğrudan şu adrese yazabilirsin:</p>
+<p><b><a href="mailto:${SITE.mail}">${SITE.mail}</a></b></p>
+<h3>Hangi konularda yazabilirsin?</h3><ul><li>Yanlış veya eski bir oyuncu bilgisi (oyuncu adı ve doğru bilgiyi yazman yeterli).</li><li>Oyuna eklenmesini istediğin futbolcular ve diğer öneriler.</li><li>Telif hakkı veya içerik kaldırma talepleri.</li><li>Gizlilik, çerez ve KVKK kapsamındaki veri talepleri.</li><li>Reklam ve iş birliği teklifleri.</li></ul>
+<p>Kişisel bir proje olduğu için yanıtlar birkaç iş günü sürebilir. Web sitesi: ${SITE.url}</p>`}
+};
+function openDoc(k){
+  if(k==="cerezayar")return openPrefs();
+  const d=DOCS[k];if(!d)return;$("lgT").textContent=d.t;$("lgB").innerHTML=d.h;$("lg").classList.add("show");$("lg").querySelector(".modal").scrollTop=0;$("lgX").focus();
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-doc]");if(a){e.preventDefault();openDoc(a.dataset.doc)}});
+$("lgX").addEventListener("click",()=>$("lg").classList.remove("show"));
+[$("lg"),$("pm")].forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("show")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("lg").classList.remove("show");$("pm").classList.remove("show")}});
+
+/* ===== Başlangıç: önce giriş ekranı ===== */
+consent=readC();
+if(consent)applyConsent();else $("cb").hidden=false;
+show("home");
+</script>
+</body>
+</html>
