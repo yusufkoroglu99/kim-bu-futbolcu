@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kim Bu Futbolcu? – Ücretsiz Futbolcu Tahmin Oyunu</title>
 <meta name="description" content="Büyük 4 lig ve Süper Lig yıldızlarından gizli futbolcuyu 8 tahminde bul. Kulüp, uyruk, mevki, yaş ve forma numarası ipuçlarıyla ücretsiz Türkçe futbolcu tahmin oyunu.">
-<!-- ADSENSE (1/3): AdSense onaylandığında script’i BURAYA elle yapıştırmayın.
-     Aşağıdaki JS bölümünde ADSENSE_CLIENT değişkenine "ca-pub-XXXXXXXXXXXXXXXX" yazın;
-     script yalnızca kullanıcı reklam çerezlerine onay verdiyse otomatik yüklenir.
-     (Google’ın doğrulama kodunu zorunlu olarak <head> içine koymanız istenirse şu satırı ekleyin:
-     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> ) -->
+<link rel="canonical" href="https://yusufkoroglu99.github.io/kim-bu-futbolcu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kim Bu Futbolcu?">
+<meta property="og:title" content="Kim Bu Futbolcu? – Ücretsiz Futbolcu Tahmin Oyunu">
+<meta property="og:description" content="Gizli futbolcuyu 8 tahminde bul! Her yanlışta yeni bir ipucu açılır.">
+<meta property="og:url" content="https://yusufkoroglu99.github.io/kim-bu-futbolcu/">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="Yusuf Köroğlu">
+<!-- ADSENSE (1/3) DOĞRULAMA KODU:
+     Yöntem A (önerilen, çerez onayına uyumlu): Aşağıdaki JS bölümünde ADSENSE_CLIENT değişkenine kendi yayıncı kimliğini
+     yaz: const ADSENSE_CLIENT="ca-pub-1234567890123456"; Script yalnızca kullanıcı reklam çerezlerine onay verdiyse yüklenir.
+     Yöntem B (AdSense site doğrulaması için <head> içinde kod görmek isterse): AdSense’in verdiği satırı AŞAĞIYA yapıştır
+     (siteyi onaylatma aşamasında geçici olarak kullan, sonra silip Yöntem A’ya dön):
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456" crossorigin="anonymous"></script> -->
 <style>
 :root{--bg:#0c1410;--panel:#142019;--panel2:#1b2c22;--line:#27402f;--tx:#e9f3ec;--mu:#8fa798;--gr:#1f9d55;--grt:#fff;--am:#d99a1c;--amt:#1a1200;--gy:#3a4640;--gyt:#c4d0c8;--ac:#7CFFB0;--ac2:#0c1410;--bad:#e5534b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef4ef;--panel:#fff;--panel2:#e3ede6;--line:#c6d6cb;--tx:#10201a;--mu:#53695d;--gy:#cfd8d2;--gyt:#34443b;--ac:#0e7a43;--ac2:#fff;color-scheme:light}}
@@ -120,7 +130,7 @@ footer a:hover{text-decoration:underline}
 <div class="card"><b>4. İpucu aç</b><span>Her yanlışta Oyuncu Dosyası’na yeni bir bilgi eklenir.</span></div>
 </div>
 <div class="chips" aria-label="Oturum istatistikleri"><span>Oynanan <b id="hP">0</b></span><span>Kazanılan <b id="hW">0</b></span><span>Seri <b id="hS">0</b></span><span>Havuz <b id="hN">0</b> oyuncu</span></div>
-<!-- ADSENSE (2/3) GİRİŞ EKRANI ALT REKLAMI: Yatay/duyarlı reklam birimi.
+<!-- ===== REKLAM ALANI 1: GİRİŞ EKRANI ALTI (yatay) ===== ADSENSE (2/3): Yatay/duyarlı reklam birimi.
      AdSense’te "Görüntülü reklam > Duyarlı" birimi oluşturun, birim numarasını (slot ID) aşağıdaki data-ad-unit değerine yazın.
      ADSENSE_CLIENT dolu ve kullanıcı onay verdiyse reklam otomatik yüklenir, bu yer tutucu kaybolur.
      Elle kod yapıştırmak isterseniz bu div’in içindeki yer tutucuyu silip AdSense’in verdiği <ins class="adsbygoogle"> kodunu koyun. -->
@@ -138,7 +148,7 @@ footer a:hover{text-decoration:underline}
 </div>
 <div class="scroll"><div class="grid" id="grid"></div></div>
 <section class="file"><h2>Oyuncu dosyası</h2><ol id="hints"></ol></section>
-<!-- ADSENSE (2/3) OYUN EKRANI ALT REKLAMI: footer’ın hemen üstünde yatay/duyarlı alan; yukarıdaki giriş reklamıyla aynı yöntemle doldurulur. -->
+<!-- ===== REKLAM ALANI 2: OYUN EKRANI ALTI, footer üstü (yatay) ===== ADSENSE (2/3): footer’ın hemen üstünde yatay/duyarlı alan; yukarıdaki giriş reklamıyla aynı yöntemle doldurulur. -->
 <div class="ad-slot" data-ad-unit="" aria-label="Reklam alanı"><div class="ad-ph">Reklam alanı (yatay, duyarlı)</div></div>
 </div>
 <section class="info" aria-label="Oyun rehberi">
@@ -173,7 +183,7 @@ footer a:hover{text-decoration:underline}
 <div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true">
 <h2 id="mt"></h2><div class="pn" id="mn"></div><div class="tags" id="mg"></div><p class="sum" id="ms"></p>
 <button class="btn" id="again" type="button">Yeni rastgele oyuncu</button>
-<!-- ADSENSE (3/3) EL SONU REKLAMI: Dikdörtgen/duyarlı alan (ör. 300x250 veya 336x280). Slot ID’yi data-ad-unit’e yazın. -->
+<!-- ===== REKLAM ALANI 3: EL SONU KARTI ALTI (dikdörtgen) ===== ADSENSE (3/3): Dikdörtgen/duyarlı alan (ör. 300x250 veya 336x280). Slot ID’yi data-ad-unit’e yazın. -->
 <div class="ad-slot rect" data-ad-unit="" aria-label="Reklam alanı"><div class="ad-ph">Reklam alanı (dikdörtgen)</div></div></div></div>
 <script>
 const YEAR=2026,MAX=8;
@@ -364,8 +374,7 @@ $("skip").addEventListener("click",()=>{if(!over&&guesses.length){played++;strea
 $("again").addEventListener("click",newRound);
 
 /* ===== SİTE AYARLARI: yayınlamadan önce kendi bilgilerinle değiştir ===== */
-/* NOT: SITE.url içindeki [SITE_URL] ifadesi yayın sırasında gerçek alan adınla değiştirilmelidir (ör. "https://futbolcutahmin.com"). */
-const SITE={ad:"Kim Bu Futbolcu?",sahip:"Yusuf Köroğlu",mail:"gamesrio999@gmail.com",url:"https://[SITE_URL]",konum:"İstanbul, Türkiye",tarih:"28 Kasım 2026"};
+const SITE={ad:"Kim Bu Futbolcu?",sahip:"Yusuf Köroğlu",mail:"gamesrio999@gmail.com",url:"https://yusufkoroglu99.github.io/kim-bu-futbolcu/",konum:"İstanbul, Türkiye",tarih:"28 Kasım 2026"};
 const ADSENSE_CLIENT=""; // AdSense onaylanınca: "ca-pub-XXXXXXXXXXXXXXXX"
 
 /* ===== Ekran geçişi ===== */
@@ -416,14 +425,14 @@ gizlilik:{t:"Gizlilik Politikası",h:`<p><i>Son güncelleme: ${SITE.tarih}</i></
 <h3>7. Çocuklar</h3><p>Site 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamaz. Bir çocuğun veri paylaştığını düşünen ebeveynler benimle iletişime geçebilir.</p>
 <h3>8. Değişiklikler</h3><p>Bu politika Sitede yapılan değişikliklere göre güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır.</p>`},
 cerez:{t:"Çerez Politikası",h:`<p><i>Son güncelleme: ${SITE.tarih}</i></p>
-<h3>Çerez ve yerel depolama nedir?</h3><p>Çerezler ve localStorage gibi benzer teknolojiler, bir sitenin tarayıcında sakladığı küçük veri kayıtlarıdır. Siteyi hatırlamak, işlevleri çalıştırmak ve reklam göstermek gibi amaçlarla kullanılırlar.</p>
+<h3>Çerez ve yerel depolama nedir?</h3><p>Bu politika, ${SITE.url} adresindeki ${SITE.ad} sitesi için geçerlidir. Çerezler ve localStorage gibi benzer teknolojiler, bir sitenin tarayıcında sakladığı küçük veri kayıtlarıdır. Siteyi hatırlamak, işlevleri çalıştırmak ve reklam göstermek gibi amaçlarla kullanılırlar.</p>
 <h3>Zorunlu ve işlevsel kayıtlar</h3><p>Sitenin çalışması için gerekli olan kayıtlardır ve onay gerektirmez. Çerez tercihin tarayıcının localStorage alanında “${CK}” adıyla saklanır; bu kayıt olmazsa çerez bandı her ziyarette yeniden görünür. Oyun ilerlemesi ve istatistikler gibi işlevsel veriler de localStorage’da tutulabilir. Bu kayıtlar yalnızca senin cihazında kalır ve reklam amacıyla kullanılmaz.</p>
 <h3>Analitik çerezler</h3><p>Ziyaretçi sayısı veya sayfa kullanımı gibi anonim istatistikleri ölçmeye yarar. Şu anda Sitede etkin bir analitik aracı yoktur. İleride eklenirse yalnızca onay verirsen çalışır.</p>
 <h3>Reklam çerezleri</h3><p>Google AdSense gibi reklam servisleri etkinleştirildiğinde Google ve ortakları reklam göstermek, ilgi alanlarına göre kişiselleştirmek, gösterim ve tıklamaları ölçmek ve kötüye kullanımı önlemek için kendi çerezlerini veya reklam kimliklerini yerleştirebilir. Bu çerezler yalnızca onayınla yüklenir. Ayrıntılar için <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">Google Çerez Politikası</a> ve <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">aboutads.info</a> sayfalarına bakabilirsin.</p>
 <h3>Tercihlerini nasıl yönetirsin?</h3><ul><li>İlk ziyarette çıkan çerez bandından “Tümünü Kabul Et”, “Yalnızca Zorunlu Çerezler” veya “Tercihleri Yönet” seçeneklerinden birini seçebilirsin. Seçimin localStorage’a kaydedilir.</li><li>Sayfanın altındaki <b>Çerez Ayarları</b> bağlantısından kararını istediğin zaman değiştirebilirsin.</li><li>Tarayıcı ayarlarından çerezleri ve site verilerini silebilirsin; bu durumda tercihin unutulur ve çerez bandı yeniden görünür.</li><li>Kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> adresinden kapatabilirsin.</li></ul>`},
 kosullar:{t:"Kullanım Koşulları",h:`<p><i>Son güncelleme: ${SITE.tarih}</i></p>
 <h3>1. Kabul</h3><p>Siteyi kullanarak bu koşulları kabul etmiş olursun. Kabul etmiyorsan lütfen Siteyi kullanma.</p>
-<h3>2. Hizmetin niteliği</h3><p>${SITE.ad}, ${SITE.sahip} tarafından yönetilen, eğlence ve futbol bilgisi odaklı, ücretsiz ve kişisel bir web uygulamasıdır. Hizmeti dilediğim zaman değiştirme, kesintiye uğratma veya sonlandırma hakkım saklıdır.</p>
+<h3>2. Hizmetin niteliği</h3><p>${SITE.ad} (${SITE.url}), ${SITE.konum} merkezli ${SITE.sahip} tarafından yönetilen, eğlence ve futbol bilgisi odaklı, ücretsiz ve kişisel bir web uygulamasıdır. Hizmeti dilediğim zaman değiştirme, kesintiye uğratma veya sonlandırma hakkım saklıdır.</p>
 <h3>3. Verilerin niteliği</h3><p>Oyunda yer alan futbolcu, kulüp, uyruk, yaş ve forma numarası bilgileri bilgilendirme ve oyun amaçlıdır. Veriler elle derlenmiştir; transferler ve değişiklikler nedeniyle güncel veya eksiksiz olmayabilir. Doğruluk garantisi verilmez. Hata fark edersen <a href="mailto:${SITE.mail}">${SITE.mail}</a> adresine bildirebilirsin.</p>
 <h3>4. Fikri mülkiyet ve içerik kullanımı</h3><p>Sitenin yazılımı, tasarımı, oyun mantığı ve özgün metinleri ${SITE.sahip}’a aittir. Yazılım ve içerikler izinsiz kopyalanamaz, çoğaltılamaz, yeniden yayımlanamaz veya ticari amaçla kullanılamaz. Futbolcu, kulüp ve lig adları ilgili hak sahiplerine aittir; Site bunlarla resmî bir bağlantı veya sponsorluk ilişkisi içinde değildir. Hak sahibiysen ve bir içeriğin kaldırılmasını istiyorsan e-posta ile ulaşman yeterlidir.</p>
 <h3>5. Yasak kullanım</h3><p>Siteye zarar verecek, otomatik araçlarla aşırı istek gönderecek, güvenlik önlemlerini aşmaya çalışacak veya reklamlara yapay tıklama yapacak kullanımlar yasaktır.</p>
