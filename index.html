@@ -178,7 +178,7 @@ footer a:hover{text-decoration:underline}
 <div class="ov" id="pm"><div class="modal doc" role="dialog" aria-modal="true" aria-labelledby="pmT"><h2 id="pmT">Çerez tercihleri</h2>
 <div class="tg"><label for="pNec"><b>Zorunlu</b><br>Çerez tercihinin hatırlanması ve sitenin temel işleyişi için gerekir. Kapatılamaz.</label><input type="checkbox" id="pNec" checked disabled></div>
 <div class="tg"><label for="pAds"><b>Reklam</b><br>Google AdSense ve ortakları tarafından reklam gösterimi, kişiselleştirme ve ölçüm için kullanılır.</label><input type="checkbox" id="pAds"></div>
-<div class="tg"><label for="pAn"><b>Analitik</b><br>Sitenin nasıl kullanıldığını anonim olarak ölçmeye yarar. Şu an etkin bir analitik aracı yoktur.</label><input type="checkbox" id="pAn"></div>
+<div class="tg"><label for="pAn"><b>Analitik</b><br>Google Analytics 4 ile sitenin nasıl kullanıldığını ölçmeye yarar. Onay vermezsen ölçüm yapılmaz.</label><input type="checkbox" id="pAn"></div>
 <div class="btns" style="margin-top:16px"><button class="btn" id="pSave" type="button">Tercihlerimi Kaydet</button><button class="btn alt" id="pAll" type="button">Tümünü Kabul Et</button><button class="btn alt" id="pX" type="button">Vazgeç</button></div></div></div>
 <div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true">
 <h2 id="mt"></h2><div class="pn" id="mn"></div><div class="tags" id="mg"></div><p class="sum" id="ms"></p>
@@ -391,7 +391,30 @@ function saveC(ads,an){consent={necessary:true,ads:!!ads,analytics:!!an,t:Date.n
   $("cb").hidden=true;$("pm").classList.remove("show");applyConsent()}
 function applyConsent(){
   if(consent&&consent.ads)loadAds();
-  /* ANALİTİK: kullanmak istersen (ör. Google Analytics) kodunu yalnızca consent.analytics true iken buradan yükle. */
+  if(consent&&consent.analytics)enableGA();else disableGA();
+}
+/* GOOGLE ANALYTICS 4: gtag.js yalnızca analitik çerezlerine onay verilmişse yüklenir.
+   Onay yoksa, reddedilmişse veya sonradan geri çekilmişse hiçbir ölçüm verisi gönderilmez. */
+const GA_ID="G-TQ6XK5149H";let gaLoaded=false;
+function enableGA(){
+  window["ga-disable-"+GA_ID]=false;
+  if(gaLoaded){ if(typeof window.gtag==="function")window.gtag("event","page_view"); return; } // tercih sonradan açıldıysa yeniden görüntüleme gönder
+  gaLoaded=true;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){window.dataLayer.push(arguments)};
+  const sc=document.createElement("script");sc.async=true;
+  sc.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;
+  document.head.appendChild(sc);
+  window.gtag("js",new Date());
+  window.gtag("config",GA_ID); // config, ilk sayfa görüntülemesini (page_view) otomatik gönderir
+}
+function disableGA(){
+  window["ga-disable-"+GA_ID]=true; // yüklü olsa bile ölçümü durdurur
+  const names=["_ga","_ga_"+GA_ID.replace("G-",""),"_gid","_gat"],host=location.hostname;
+  names.forEach(n=>{
+    document.cookie=n+"=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    document.cookie=n+"=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain="+host;
+  });
 }
 /* ADSENSE: yalnızca reklam onayı varsa ve ADSENSE_CLIENT doluysa script yüklenir, boş yuvalar doldurulur. */
 function loadAds(){
@@ -420,14 +443,15 @@ gizlilik:{t:"Gizlilik Politikası",h:`<p><i>Son güncelleme: ${SITE.tarih}</i></
 <h3>2. Üyelik ve kişisel bilgiler</h3><p>Oyunu oynamak için ad, soyad, e-posta veya başka bir üyelik bilgisi girmen gerekmez. Site bir kayıt veya giriş sistemi sunmaz ve sunucusuna kişisel veri göndermeni istemez.</p>
 <h3>3. Tarayıcı yerel depolaması (localStorage)</h3><p>Site, tarayıcının yerel depolama alanını (localStorage) çerez tercihini hatırlamak için kullanır. Oyun ilerlemesi ve istatistikleri (oynanan tur, galibiyet, seri) için de kullanılabilir. Bu bilgiler yalnızca senin cihazında ve tarayıcında kalır; bize gönderilmez. Tarayıcı verilerini silerek bunları istediğin zaman temizleyebilirsin.</p>
 <h3>4. Reklamlar ve üçüncü taraf teknolojiler</h3><p>Site ileride Google AdSense gibi reklam servislerini etkinleştirebilir. Bu servisler etkinleştirildiğinde Google ve reklam ortakları; çerezler, reklam kimlikleri, IP adresi, tarayıcı ve cihaz bilgileri gibi verileri reklam gösterimi, kişiselleştirme, ölçüm ve kötüye kullanımı önleme amacıyla işleyebilir. Reklam çerezleri yalnızca sen çerez bandında “Tümünü Kabul Et” dersen veya Tercihleri Yönet bölümünde reklam çerezlerine izin verirsen çalıştırılır. Google’ın verileri nasıl kullandığı için <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>, reklam kişiselleştirme ayarların için <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> adresine bakabilirsin.</p>
-<h3>5. Hukuki sebep ve saklama</h3><p>Çerez tercihinin saklanması gibi zorunlu işlemler Sitenin çalışması için meşru menfaate, reklam ve analitik teknolojileri ise açık rızana dayanır. Rızanı dilediğin zaman sayfa altındaki Çerez Ayarları bağlantısından geri çekebilirsin. Yerel depolamadaki veriler sen silene kadar tarayıcında kalır. Bana e-postayla ilettiğin bilgiler yalnızca talebini yanıtlamak için kullanılır ve talep sonuçlandıktan sonra makul bir süre içinde silinir.</p>
+<h3>4/A. Analitik (Google Analytics 4)</h3><p>Onay vermen halinde Site, kullanım istatistiklerini ölçmek için Google Analytics 4 (G-TQ6XK5149H) kullanır. Bu kapsamda Google; sayfa görüntülemeleri, yaklaşık konum, cihaz ve tarayıcı bilgileri ve çerez tanımlayıcıları gibi verileri işleyebilir. Analitik çerezlere onay vermezsen veya onayını geri çekersen bu ölçüm yapılmaz. Ayrıntılar için Çerez Politikası’na bakabilirsin.</p>
+<h3>5. Hukuki sebep ve saklama</h3><p>Çerez tercihinin saklanması gibi zorunlu işlemler Sitenin çalışması için meşru menfaate, reklam ve analitik (Google Analytics) teknolojileri ise açık rızana dayanır. Rızanı dilediğin zaman sayfa altındaki Çerez Ayarları bağlantısından geri çekebilirsin. Yerel depolamadaki veriler sen silene kadar tarayıcında kalır. Bana e-postayla ilettiğin bilgiler yalnızca talebini yanıtlamak için kullanılır ve talep sonuçlandıktan sonra makul bir süre içinde silinir.</p>
 <h3>6. Haklarının kullanımı</h3><p>6698 sayılı KVKK’nın 11. maddesi uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme veya silme isteme ve itiraz etme haklarına sahipsin. Başvurularını <a href="mailto:${SITE.mail}">${SITE.mail}</a> adresine iletebilirsin.</p>
 <h3>7. Çocuklar</h3><p>Site 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamaz. Bir çocuğun veri paylaştığını düşünen ebeveynler benimle iletişime geçebilir.</p>
 <h3>8. Değişiklikler</h3><p>Bu politika Sitede yapılan değişikliklere göre güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır.</p>`},
 cerez:{t:"Çerez Politikası",h:`<p><i>Son güncelleme: ${SITE.tarih}</i></p>
 <h3>Çerez ve yerel depolama nedir?</h3><p>Bu politika, ${SITE.url} adresindeki ${SITE.ad} sitesi için geçerlidir. Çerezler ve localStorage gibi benzer teknolojiler, bir sitenin tarayıcında sakladığı küçük veri kayıtlarıdır. Siteyi hatırlamak, işlevleri çalıştırmak ve reklam göstermek gibi amaçlarla kullanılırlar.</p>
 <h3>Zorunlu ve işlevsel kayıtlar</h3><p>Sitenin çalışması için gerekli olan kayıtlardır ve onay gerektirmez. Çerez tercihin tarayıcının localStorage alanında “${CK}” adıyla saklanır; bu kayıt olmazsa çerez bandı her ziyarette yeniden görünür. Oyun ilerlemesi ve istatistikler gibi işlevsel veriler de localStorage’da tutulabilir. Bu kayıtlar yalnızca senin cihazında kalır ve reklam amacıyla kullanılmaz.</p>
-<h3>Analitik çerezler</h3><p>Ziyaretçi sayısı veya sayfa kullanımı gibi anonim istatistikleri ölçmeye yarar. Şu anda Sitede etkin bir analitik aracı yoktur. İleride eklenirse yalnızca onay verirsen çalışır.</p>
+<h3>Analitik çerezler (Google Analytics 4)</h3><p>Site, ziyaretçi sayısı, sayfa görüntüleme ve cihaz/tarayıcı türü gibi toplu kullanım istatistiklerini ölçmek için Google LLC’nin Google Analytics 4 hizmetini (ölçüm kimliği G-TQ6XK5149H) kullanabilir. Bu hizmet, tarayıcında “_ga” ve “_ga_TQ6XK5149H” adlı çerezleri yerleştirir. Google Analytics yalnızca çerez bandında analitik çerezlere onay verirsen (ör. “Tümünü Kabul Et” veya Tercihleri Yönet’te Analitik seçeneğini açarsan) yüklenir. Reddedersen veya henüz seçim yapmadıysan hiçbir analitik verisi gönderilmez. Onayını Çerez Ayarları bağlantısından geri çekersen ölçüm durdurulur ve bu çerezler silinir. Google’ın verileri nasıl işlediği için <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a> sayfasına bakabilirsin.</p>
 <h3>Reklam çerezleri</h3><p>Google AdSense gibi reklam servisleri etkinleştirildiğinde Google ve ortakları reklam göstermek, ilgi alanlarına göre kişiselleştirmek, gösterim ve tıklamaları ölçmek ve kötüye kullanımı önlemek için kendi çerezlerini veya reklam kimliklerini yerleştirebilir. Bu çerezler yalnızca onayınla yüklenir. Ayrıntılar için <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">Google Çerez Politikası</a> ve <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">aboutads.info</a> sayfalarına bakabilirsin.</p>
 <h3>Tercihlerini nasıl yönetirsin?</h3><ul><li>İlk ziyarette çıkan çerez bandından “Tümünü Kabul Et”, “Yalnızca Zorunlu Çerezler” veya “Tercihleri Yönet” seçeneklerinden birini seçebilirsin. Seçimin localStorage’a kaydedilir.</li><li>Sayfanın altındaki <b>Çerez Ayarları</b> bağlantısından kararını istediğin zaman değiştirebilirsin.</li><li>Tarayıcı ayarlarından çerezleri ve site verilerini silebilirsin; bu durumda tercihin unutulur ve çerez bandı yeniden görünür.</li><li>Kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> adresinden kapatabilirsin.</li></ul>`},
 kosullar:{t:"Kullanım Koşulları",h:`<p><i>Son güncelleme: ${SITE.tarih}</i></p>
