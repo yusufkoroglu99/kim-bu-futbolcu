@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1410">
 <title>Kim Bu Futbolcu? – Ücretsiz Futbolcu Tahmin Oyunu</title>
 <meta name="description" content="Büyük 4 lig ve Süper Lig yıldızlarından gizli futbolcuyu 8 tahminde bul. Kulüp, uyruk, mevki, yaş ve forma numarası ipuçlarıyla ücretsiz Türkçe futbolcu tahmin oyunu.">
 <link rel="canonical" href="https://yusufkoroglu99.github.io/kim-bu-futbolcu/">
@@ -146,6 +147,71 @@ body{background-image:radial-gradient(ellipse at 15% 0%,rgba(31,157,85,.22),tran
 .ov.show .modal{animation:modalIn .3s ease both}
 .ov.show .modal.w{animation:modalIn .3s ease both,glowWin 1s ease-out .15s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ===== Mobil / dokunmatik iyileştirmeler ===== */
+html,body{overflow-x:clip}
+body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+@supports (height:100dvh){body{min-height:100dvh}}
+.btn,.opt,summary,footer a,.tg{touch-action:manipulation}
+.btn{min-height:44px}
+input,select,textarea{font-size:16px}
+.sbox{display:flex;gap:8px}
+.sbox input{flex:1;min-width:0}
+.sbox .btn{flex:none}
+.c::before{content:none}
+.row{display:contents}
+.file li,.card span,.modal p,.info p{overflow-wrap:anywhere}
+@media (hover:none){.card:hover,.btn:hover{transform:none;filter:none}}
+@media (max-width:640px){
+  .wrap{padding:14px 12px 24px}
+  /* Tahmin geçmişi: tablo yerine kart düzeni, yatay kaydırma yok */
+  .scroll{overflow:visible}
+  .grid{display:block;min-width:0}
+  .hd{display:none}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--gl);border:1px solid var(--gb);border-radius:14px;padding:8px;margin-bottom:10px;box-shadow:var(--sh)}
+  .row .c{min-height:52px;font-size:17px;align-items:center;text-align:center}
+  .row .c::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;opacity:.8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+  .row .c.n{grid-column:1/-1;align-items:flex-start;text-align:left;font-size:20px;min-height:48px}
+  .row .c.n::before{content:none}
+  .row .c:nth-child(2){grid-column:1/-1}
+  .empty{padding:16px}
+  /* Başparmak bölgesi: arama ve Tahmin Et butonu ekranın altında sabit */
+  #game{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .search{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--gl2);border-top:1px solid var(--gb);box-shadow:0 -8px 24px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .search input{min-height:52px;padding:10px 14px;background:var(--panel);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .sbox .btn{min-height:52px;padding:0 16px}
+  .list{top:auto;bottom:calc(100% + 6px);left:8px;right:8px;max-height:min(46dvh,340px);-webkit-overflow-scrolling:touch}
+  .opt{min-height:52px;align-items:center;padding:10px 14px;font-size:18px}
+  .opt span{font-size:14px;text-align:right}
+  header{flex-direction:column;align-items:stretch}
+  header .btns .btn{flex:1;min-height:48px}
+  .bar{padding:10px 12px}
+  .stat{width:100%;margin:0}
+  .btn.big{width:100%;max-width:420px;min-height:56px}
+  .cards{grid-template-columns:1fr 1fr;gap:8px}
+  .info summary{min-height:44px;display:flex;align-items:center}
+  footer nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  footer a{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--gl);border:1px solid var(--gb);border-radius:10px;padding:0 8px}
+  /* Modallar: başparmakla ulaşılan alt panel (bottom sheet) */
+  .ov{align-items:flex-end;padding:0}
+  .modal{max-width:100%;max-height:92dvh;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+  .modal .btn{min-height:52px}
+  #again{width:100%}
+  .modal .btns{flex-direction:column}
+  .modal .btns .btn{width:100%}
+  .modal.doc .x{position:sticky;top:0;min-height:44px;z-index:2}
+  .tg{padding:14px 0;gap:14px}
+  .tg input{width:28px;height:28px;flex:none}
+  /* Çerez bandı */
+  .cb{max-height:72dvh;overflow:auto}
+  .cb .btns{flex-direction:column}
+  .cb .btn{width:100%;min-height:48px}
+  /* Buzlu cam: mobilde daha hafif blur (performans) */
+  .bar,.card,.file,.info details,.ad-slot,.chips span{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .modal,.cb{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .ov{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .c.n{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (max-width:360px){.cards{grid-template-columns:1fr}.sbox .btn{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -173,10 +239,10 @@ body{background-image:radial-gradient(ellipse at 15% 0%,rgba(31,157,85,.22),tran
 <h1>Kim Bu Futbolcu?<small>Büyük 4 lig ve yıldızlar · 8 tahmin hakkın var</small></h1>
 <div class="btns"><button class="btn alt" id="homeBtn" type="button">Ana Sayfa</button><button class="btn alt" id="skip" type="button">Yeni oyuncu</button></div>
 </header>
-<div class="bar"><div class="dots" id="dots" aria-label="Kalan haklar"></div><div id="left"></div><div class="stat" id="stat"></div></div>
-<div class="search">
-<input id="q" type="text" autocomplete="off" placeholder="Futbolcu veya kulüp adı yaz…" aria-label="Futbolcu ara">
-<div class="list" id="list" hidden></div>
+<div class="bar"><div class="dots" id="dots" aria-label="Kalan haklar"></div><div id="left" aria-live="polite"></div><div class="stat" id="stat"></div></div>
+<div class="search" id="sbar">
+<div class="sbox"><input id="q" type="text" inputmode="search" enterkeyhint="send" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Futbolcu veya kulüp adı yaz…" aria-label="Futbolcu ara"><button class="btn" id="go" type="button">Tahmin Et</button></div>
+<div class="list" id="list" role="listbox" hidden></div>
 </div>
 <div class="scroll"><div class="grid" id="grid"></div></div>
 <section class="file"><h2>Oyuncu dosyası</h2><ol id="hints"></ol></section>
@@ -473,6 +539,8 @@ function buildHints(p){
     "Baş harfleri: "+parts.map(w=>w[0].toUpperCase()+".").join(" "),
     "Uyruğunun adı “"+p.nat[0].toUpperCase()+"” harfiyle başlıyor."];
 }
+/* Dokunmatik cihazlarda klavye kendiliğinden açılıp ekranı kapatmasın */
+function focusQ(){if(!window.matchMedia("(hover:none)").matches)$("q").focus()}
 function newRound(){
   if(pendingP){P=pendingP;pendingP=null}
   fx="";
@@ -480,7 +548,7 @@ function newRound(){
   if(!pool.length){const last=seenPlayers[seenPlayers.length-1];seenPlayers.length=0;pool=P.map((_,i)=>i).filter(i=>P[i].name!==last);}
   const i=pool[Math.floor(Math.random()*pool.length)];
   seenPlayers.push(P[i].name);secret=P[i];guesses=[];hints=buildHints(secret);over=false;
-  $("ov").classList.remove("show");$("q").value="";$("q").disabled=false;closeList();render();$("q").focus();
+  $("ov").classList.remove("show");$("q").value="";$("q").disabled=false;closeList();render();focusQ();
 }
 function cmp(g){
   const club=g.club===secret.club?"g":g.league===secret.league?"a":"x";
@@ -508,7 +576,7 @@ function render(){
   let h='<div class="hd">Oyuncu</div><div class="hd">Kulüp</div><div class="hd">Uyruk</div><div class="hd">Mevki</div><div class="hd">Yaş</div><div class="hd">Forma</div>';
   if(!guesses.length)h+='<div class="empty">Henüz tahmin yok. Bir futbolcu seç ve renkleri oku.</div>';
   for(let k=guesses.length-1;k>=0;k--){const g=guesses[k],c=cmp(g);
-    h+=`<div class="c n ${k===guesses.length-1?fx:""}">${g.name}</div><div class="c ${c.club}">${g.club}<small>${g.league}</small></div><div class="c ${c.nat}">${g.nat}</div><div class="c ${c.pos}">${POS[g.pos]}</div><div class="c ${c.age}">${g.age}<span class="arr">${c.ageA}</span></div><div class="c ${c.num}">${g.num}<span class="arr">${c.numA}</span></div>`;}
+    h+=`<div class="row"><div class="c n ${k===guesses.length-1?fx:""}">${g.name}</div><div class="c ${c.club}" data-l="Kulüp">${g.club}<small>${g.league}</small></div><div class="c ${c.nat}" data-l="Uyruk">${g.nat}</div><div class="c ${c.pos}" data-l="Mevki">${POS[g.pos]}</div><div class="c ${c.age}" data-l="Yaş">${g.age}<span class="arr">${c.ageA}</span></div><div class="c ${c.num}" data-l="Forma">${g.num}<span class="arr">${c.numA}</span></div></div>`;}
   $("grid").innerHTML=h;
   let l="";
   for(let i=0;i<hints.length&&i<MAX-1;i++){
@@ -542,6 +610,11 @@ $("q").addEventListener("keydown",e=>{
   else if(e.key==="Enter"&&sel>=0){e.preventDefault();guess(matches[sel]);}
   else if(e.key==="Escape")closeList();
 });
+$("go").addEventListener("click",()=>{
+  if(over)return;
+  if(!matches.length)search();
+  if(matches.length&&sel>=0)guess(matches[sel]);else $("q").focus();
+});
 $("list").addEventListener("mousedown",e=>{const o=e.target.closest(".opt[data-i]");if(o){e.preventDefault();guess(+o.dataset.i);}});
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))closeList()});
 $("skip").addEventListener("click",()=>{if(!over&&guesses.length){played++;streak=0}newRound()});
@@ -554,7 +627,7 @@ const ADSENSE_CLIENT=""; // AdSense onaylanınca: "ca-pub-XXXXXXXXXXXXXXXX"
 /* ===== Ekran geçişi ===== */
 function homeStats(){$("hP").textContent=played;$("hW").textContent=wins;$("hS").textContent=streak;$("hN").textContent=P.length}
 function show(v){$("home").hidden=v!=="home";$("game").hidden=v!=="game";window.scrollTo(0,0);homeStats()}
-$("play").addEventListener("click",()=>{show("game");if(!secret)newRound();else if(!over)$("q").focus()});
+$("play").addEventListener("click",()=>{show("game");if(!secret)newRound();else if(!over)focusQ()});
 $("homeBtn").addEventListener("click",()=>{$("ov").classList.remove("show");show("home")});
 $("ov").addEventListener("click",e=>{if(e.target===$("ov")&&over){$("ov").classList.remove("show");$("q").disabled=false}});
 
