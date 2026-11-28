@@ -114,6 +114,38 @@ footer a:hover{text-decoration:underline}
 .cb .btns{max-width:860px;margin:0 auto}
 .tg{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .tg input{width:22px;height:22px;margin-top:2px;accent-color:#1f9d55}
+/* ===== Yumuşak cam efekti ===== */
+:root{--gl:rgba(20,32,25,.58);--gl2:rgba(20,32,25,.86);--gb:rgba(255,255,255,.12);--sh:0 8px 32px rgba(0,0,0,.35)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--gl:rgba(255,255,255,.62);--gl2:rgba(255,255,255,.9);--gb:rgba(16,32,26,.12);--sh:0 8px 28px rgba(16,40,28,.12)}}
+:root[data-theme="light"]{--gl:rgba(255,255,255,.62);--gl2:rgba(255,255,255,.9);--gb:rgba(16,32,26,.12);--sh:0 8px 28px rgba(16,40,28,.12)}
+body{background-image:radial-gradient(ellipse at 15% 0%,rgba(31,157,85,.22),transparent 55%),radial-gradient(ellipse at 90% 30%,rgba(217,154,28,.10),transparent 50%),repeating-linear-gradient(90deg,transparent 0 79px,rgba(127,255,176,.035) 79px 80px);background-attachment:fixed}
+.bar,.card,.file,.info details,.ad-slot,.chips span,.search input{background:var(--gl);border:1px solid var(--gb);box-shadow:var(--sh);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.card,.file,.bar{border-radius:16px}
+.list{background:var(--gl2);border:1px solid var(--gb);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.modal,.cb{background:var(--gl2);border:1px solid var(--gb);box-shadow:0 20px 60px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%)}
+.modal{border-radius:20px}
+.modal.w{border-color:var(--gr)}.modal.l{border-color:var(--bad)}
+.ov{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.c.n{background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.file li{background:var(--gl2);animation:none}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px)}
+.btn{transition:transform .15s ease,filter .15s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+/* ===== Mikro animasyonlar ===== */
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@keyframes flashBad{0%{box-shadow:0 0 0 0 rgba(229,83,75,.8)}100%{box-shadow:0 0 0 14px rgba(229,83,75,0)}}
+@keyframes glowWin{0%{transform:scale(.94);box-shadow:0 0 0 0 rgba(124,255,176,.8)}50%{transform:scale(1.05)}100%{transform:scale(1);box-shadow:0 0 0 18px rgba(124,255,176,0)}}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.scroll.shake{animation:shake .5s ease}
+.c.n.bad{border-color:var(--bad);color:var(--bad);animation:pop .35s ease both,flashBad .8s ease-out}
+.c.n.win{border-color:var(--gr);color:var(--ac);animation:glowWin .9s ease-out}
+.file li.new{animation:slideIn .5s cubic-bezier(.2,.8,.2,1) both}
+.ov.show .modal{animation:modalIn .3s ease both}
+.ov.show .modal.w{animation:modalIn .3s ease both,glowWin 1s ease-out .15s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -161,7 +193,7 @@ footer a:hover{text-decoration:underline}
 <p>Oyunda ayrı bir puan tablosu yok; başarıyı oturum istatistiklerinden izlersin: oynanan tur, kazanılan tur ve üst üste kazanma serisi. Her yanlış tahmin Oyuncu Dosyası’nda yeni bir ipucu açar (en fazla 7). Ne kadar az tahminde bilirsen o kadar az ipucuna ihtiyaç duymuş olursun. İpuçları önce oyuncunun kariyerinden bir ayrıntı verir, sonra isim uzunluğu, soyadı harfi, doğum yılı aralığı, lig ve baş harfler gibi daha doğrudan bilgilere geçer.</p>
 <h2>Sıkça sorulan sorular</h2>
 <details><summary>Oyun ücretsiz mi, üyelik gerekiyor mu?</summary><p>Tamamen ücretsizdir ve üyelik istemez. Site reklamlarla desteklenebilir.</p></details>
-<details><summary>Hangi oyuncular havuzda?</summary><p>Premier Lig, La Liga, Serie A, Ligue 1, Bundesliga ve Süper Lig’den seçilmiş 90’a yakın güncel yıldız futbolcu yer alır.</p></details>
+<details><summary>Hangi oyuncular havuzda?</summary><p>Premier Lig, La Liga, Serie A, Ligue 1, Bundesliga ve Süper Lig’in yanı sıra Suudi Pro Lig ve MLS’ten Lionel Messi, Cristiano Ronaldo gibi dünya yıldızlarını da içeren yüzlerce futbolcu yer alır.</p></details>
 <details><summary>Kulüp, yaş veya forma numarası yanlış görünüyor, ne yapmalıyım?</summary><p>Transferler hızlı değiştiği için bazı bilgiler güncelliğini yitirmiş olabilir. İletişim sayfasındaki e-posta adresinden bildirirsen düzeltiriz.</p></details>
 <details><summary>İstatistiklerim kaydediliyor mu?</summary><p>İstatistikler yalnızca açık sekmede, oturum süresince tutulur. Sayfayı yenilediğinde sıfırlanır. Tarayıcında yalnızca çerez tercihin saklanır.</p></details>
 <details><summary>Tahmin listesinde istediğim oyuncuyu bulamıyorum.</summary><p>Aramayı oyuncunun soyadıyla veya kulübüyle dene; aksanlı harfler fark etmez. Oyuncu havuzda yoksa İletişim sayfasından önerebilirsin.</p></details>
@@ -187,10 +219,10 @@ footer a:hover{text-decoration:underline}
 <div class="ad-slot rect" data-ad-unit="" aria-label="Reklam alanı"><div class="ad-ph">Reklam alanı (dikdörtgen)</div></div></div></div>
 <script>
 const YEAR=2026,MAX=8;
-const LEAGUES={"Premier Lig":["Manchester City","Liverpool","Arsenal","Chelsea","Manchester United","Tottenham","Newcastle","Aston Villa","Nottingham Forest","West Ham","Sunderland"],
+const LEAGUES={"Premier Lig":["Manchester City","Liverpool","Arsenal","Chelsea","Manchester United","Tottenham","Newcastle","Aston Villa","Nottingham Forest","West Ham","Sunderland","Brighton","Crystal Palace","Everton"],
 "La Liga":["Real Madrid","Barcelona","Atlético Madrid","Real Sociedad","Athletic Club"],
 "Serie A":["Inter","Milan","Juventus","Napoli","Roma","Atalanta"],
-"Ligue 1":["PSG","Marseille","Lyon"],"Bundesliga":["Bayern Münih"],"Süper Lig":["Galatasaray","Trabzonspor"]};
+"Ligue 1":["PSG","Marseille","Lyon","Monaco"],"Bundesliga":["Bayern Münih","Borussia Dortmund","Bayer Leverkusen"],"Süper Lig":["Galatasaray","Trabzonspor","Fenerbahçe","Beşiktaş"],"Suudi Pro Lig":["Al Nassr","Al Hilal"],"MLS":["Inter Miami","LAFC"],"Brasileirão":["Santos"],"Serbest":["Kulüpsüz / Serbest"]};
 const leagueOf={};for(const l in LEAGUES)LEAGUES[l].forEach(c=>leagueOf[c]=l);
 // ad|kulüp|uyruk|mevki|doğum yılı|forma|ipucu1|ipucu2
 const RAW=[
@@ -288,29 +320,166 @@ const RAW=[
 "Gonçalo Ramos|PSG|Portekiz|FV|2001|9|Benfica’dan PSG’ye transfer oldu.|2022 Dünya Kupası’nda hat-trick yaptı.",
 "Marquinhos|PSG|Brezilya|DF|1994|5|Corinthians ve Roma’da da oynadı.|PSG’nin kaptanı.",
 "Mason Greenwood|Marseille|İngiltere|FV|2001|10|Manchester United altyapısında yetişti.|Getafe’de kiralık oynadı.",
-"Alexandre Lacazette|Lyon|Fransa|FV|1991|10|Arsenal’de de forma giydi.|Kariyerine Lyon altyapısında başladı."
+"Alexandre Lacazette|Lyon|Fransa|FV|1991|10|Arsenal’de de forma giydi.|Kariyerine Lyon altyapısında başladı.",
+"Lionel Messi|Inter Miami|Arjantin|FV|1987|10|8 kez Ballon d’Or kazandı ve 2022 Dünya Kupası’nı kaldırdı.|Barcelona ve PSG formalarını giydi.",
+"Cristiano Ronaldo|Al Nassr|Portekiz|FV|1985|7|5 kez Ballon d’Or kazandı.|Manchester United, Real Madrid ve Juventus’ta oynadı.",
+"Neymar|Santos|Brezilya|FV|1992|10|Barcelona ve PSG’de forma giydi.|Kariyerine Santos’ta başladı ve oraya geri döndü.",
+"Luka Modrić|Milan|Hırvatistan|OS|1985|14|2018 Ballon d’Or ödülünü kazandı.|Real Madrid’de uzun yıllar forma giydi.",
+"Son Heung-min|LAFC|Güney Kore|FV|1992|7|Tottenham’ın efsane oyuncularından biri.|Hamburg ve Leverkusen’de de oynadı.",
+"N’Golo Kanté|Fenerbahçe|Fransa|OS|1991|17|Leicester’ın sürpriz şampiyonluğunda oynadı.|Chelsea ile Şampiyonlar Ligi kazandı.",
+"Sadio Mané|Al Nassr|Senegal|FV|1992|10|Liverpool ve Bayern Münih formalarını giydi.|Southampton’da da oynadı.",
+"Rodrygo|Real Madrid|Brezilya|FV|2001|11|Santos altyapısından yetişti.",
+"Eduardo Camavinga|Real Madrid|Fransa|OS|2002|12|Rennes’ten Real Madrid’e geçti.",
+"Aurélien Tchouaméni|Real Madrid|Fransa|OS|1999|14|Monaco’dan Real Madrid’e geçti.",
+"Dani Carvajal|Real Madrid|İspanya|DF|1992|2|Bir sezon Bayer Leverkusen’de de oynadı.",
+"Éder Militão|Real Madrid|Brezilya|DF|1998|3|Porto’dan Real Madrid’e geçti.",
+"Antonio Rüdiger|Real Madrid|Almanya|DF|1993|22|Chelsea ve Roma’da da oynadı.",
+"Franco Mastantuono|Real Madrid|Arjantin|OS|2007|30|River Plate’ten çok genç yaşta transfer oldu.",
+"Dean Huijsen|Real Madrid|İspanya|DF|2005|24|Bournemouth’tan Real Madrid’e geçti.",
+"Ferran Torres|Barcelona|İspanya|FV|2000|7|Valencia ve Manchester City’de de oynadı.",
+"Frenkie de Jong|Barcelona|Hollanda|OS|1997|21|Ajax’tan Barcelona’ya geçti.",
+"Jules Koundé|Barcelona|Fransa|DF|1998|23|Sevilla’dan Barcelona’ya geçti.",
+"Alejandro Balde|Barcelona|İspanya|DF|2003|3|La Masia’dan yetişen sol bek.",
+"Gavi|Barcelona|İspanya|OS|2004|6|La Masia’dan yetişen genç orta saha.",
+"Joan García|Barcelona|İspanya|KL|2001|13|Espanyol’dan Barcelona’ya geçti.",
+"Pau Cubarsí|Barcelona|İspanya|DF|2007|5|La Masia’dan yetişen genç stoper.",
+"Alexander Sørloth|Atlético Madrid|Norveç|FV|1995|9|Villarreal’den Atlético’ya geçti.",
+"Robin Le Normand|Atlético Madrid|İspanya|DF|1996|24|Real Sociedad’dan Atlético’ya geçti.",
+"Conor Gallagher|Atlético Madrid|İngiltere|OS|2000|4|Chelsea’den Atlético’ya geçti.",
+"Iñaki Williams|Athletic Club|Gana|FV|1994|9|Kardeşi Nico ile aynı takımda oynuyor.",
+"Unai Simón|Athletic Club|İspanya|KL|1997|1|Euro 2024’te şampiyon olan İspanya’nın kalecisi.",
+"Jérémy Doku|Manchester City|Belçika|FV|2002|11|Rennes ve Anderlecht’te de oynadı.",
+"Savinho|Manchester City|Brezilya|FV|2004|26|Girona’da oynadıktan sonra City’ye geçti.",
+"Tijjani Reijnders|Manchester City|Hollanda|OS|1998|4|Milan’dan Manchester City’ye geçti.",
+"Rayan Cherki|Manchester City|Fransa|OS|2003|10|Lyon altyapısından yetişti.",
+"Mohammed Kudus|Tottenham|Gana|FV|2000|20|West Ham ve Ajax formalarını giydi.",
+"Xavi Simons|Tottenham|Hollanda|OS|2003|7|Barcelona altyapısında yetişti, PSG ve Leipzig’de oynadı.",
+"Richarlison|Tottenham|Brezilya|FV|1997|9|Everton ve Watford’da da oynadı.",
+"Micky van de Ven|Tottenham|Hollanda|DF|2001|37|Wolfsburg’dan Tottenham’a geçti.",
+"Anthony Gordon|Newcastle|İngiltere|FV|2001|10|Everton altyapısından yetişti.",
+"Nick Woltemade|Newcastle|Almanya|FV|2002|27|Stuttgart’tan Newcastle’a geçti.",
+"Sandro Tonali|Newcastle|İtalya|OS|2000|8|Milan’dan Newcastle’a geçti.",
+"Harvey Barnes|Newcastle|İngiltere|FV|1997|11|Leicester City’den Newcastle’a geçti.",
+"Youri Tielemans|Aston Villa|Belçika|OS|1997|8|Leicester City ve Monaco’da oynadı.",
+"John McGinn|Aston Villa|İskoçya|OS|1994|7|Takımın kaptanı.",
+"Murillo|Nottingham Forest|Brezilya|DF|2002|5|Corinthians altyapısından yetişti.",
+"Morgan Gibbs-White|Nottingham Forest|İngiltere|OS|2000|10|Wolverhampton’dan Forest’a geçti.",
+"Ismaïla Sarr|Crystal Palace|Senegal|FV|1998|7|Watford ve Marsilya’da da oynadı.",
+"Jean-Philippe Mateta|Crystal Palace|Fransa|FV|1997|14|Mainz’dan Crystal Palace’a geçti.",
+"Adam Wharton|Crystal Palace|İngiltere|OS|2004|20|Blackburn Rovers’tan geçti.",
+"Kaoru Mitoma|Brighton|Japonya|FV|1997|22|Union SG’den Brighton’a geçti.",
+"Reece James|Chelsea|İngiltere|DF|2000|24|Chelsea altyapısından yetişti ve takım kaptanlığı yapıyor.",
+"Levi Colwill|Chelsea|İngiltere|DF|2003|6|Brighton’da kiralık oynadı.",
+"Pedro Neto|Chelsea|Portekiz|FV|2000|7|Wolverhampton ve Lille formalarını giydi.",
+"Estêvão|Chelsea|Brezilya|FV|2007|41|Palmeiras’tan Chelsea’ye geçti.",
+"Kobbie Mainoo|Manchester United|İngiltere|OS|2005|37|Manchester United altyapısından yetişti.",
+"Benjamin Šeško|Manchester United|Slovenya|FV|2003|30|RB Leipzig’den Manchester United’a geçti.",
+"Lisandro Martínez|Manchester United|Arjantin|DF|1998|6|Ajax’tan Manchester United’a geçti.",
+"Cody Gakpo|Liverpool|Hollanda|FV|1999|18|PSV Eindhoven’dan Liverpool’a geçti.",
+"Hugo Ekitike|Liverpool|Fransa|FV|2002|22|Eintracht Frankfurt’tan Liverpool’a geçti.",
+"Conor Bradley|Liverpool|Kuzey İrlanda|DF|2003|12|Liverpool altyapısından yetişen sağ bek.",
+"Ibrahima Konaté|Liverpool|Fransa|DF|1999|5|RB Leipzig’den Liverpool’a geçti.",
+"Gabriel Martinelli|Arsenal|Brezilya|FV|2001|11|Ituano’dan Arsenal’e geçti.",
+"Leandro Trossard|Arsenal|Belçika|FV|1994|19|Brighton’dan Arsenal’e geçti.",
+"David Raya|Arsenal|İspanya|KL|1995|22|Brentford’dan Arsenal’e geçti.",
+"Piero Hincapié|Arsenal|Ekvador|DF|2002|5|Bayer Leverkusen’den Arsenal’e geçti.",
+"Noni Madueke|Arsenal|İngiltere|FV|2002|20|Chelsea ve PSV’de oynadı.",
+"Jack Grealish|Everton|İngiltere|FV|1995|18|Aston Villa ve Manchester City’de oynadı.",
+"Jordan Pickford|Everton|İngiltere|KL|1994|1|Sunderland altyapısından yetişti.",
+"Dayot Upamecano|Bayern Münih|Fransa|DF|1998|2|RB Leipzig’den Bayern’e geçti.",
+"Alphonso Davies|Bayern Münih|Kanada|DF|2000|19|Vancouver Whitecaps’ten Avrupa’ya geldi.",
+"Jonathan Tah|Bayern Münih|Almanya|DF|1996|4|Bayer Leverkusen’den Bayern’e geçti.",
+"Aleksandar Pavlović|Bayern Münih|Almanya|OS|2004|45|Bayern altyapısından yetişti.",
+"Serhou Guirassy|Borussia Dortmund|Gine|FV|1996|9|Stuttgart’tan Dortmund’a geçti.",
+"Julian Brandt|Borussia Dortmund|Almanya|OS|1996|19|Bayer Leverkusen’den Dortmund’a geçti.",
+"Gregor Kobel|Borussia Dortmund|İsviçre|KL|1997|1|Stuttgart ve Hoffenheim’da oynadı.",
+"Maximilian Beier|Borussia Dortmund|Almanya|FV|2002|14|Hoffenheim’dan Dortmund’a geçti.",
+"Patrik Schick|Bayer Leverkusen|Çekya|FV|1996|14|Roma ve RB Leipzig’de de oynadı.",
+"Rasmus Højlund|Napoli|Danimarka|FV|2003|19|Manchester United’dan geldi.",
+"Alessandro Buongiorno|Napoli|İtalya|DF|1999|4|Torino’dan Napoli’ye geçti.",
+"Teun Koopmeiners|Juventus|Hollanda|OS|1998|8|Atalanta’dan Juventus’a geçti.",
+"Jonathan David|Juventus|Kanada|FV|2000|30|Lille’den Juventus’a geçti.",
+"Gleison Bremer|Juventus|Brezilya|DF|1997|3|Torino’dan Juventus’a geçti.",
+"Weston McKennie|Juventus|ABD|OS|1998|22|Schalke’den Juventus’a geçti.",
+"Adrien Rabiot|Milan|Fransa|OS|1995|25|PSG ve Juventus’ta da oynadı.",
+"Youssouf Fofana|Milan|Fransa|OS|1999|19|Monaco’dan Milan’a geçti.",
+"Federico Dimarco|Inter|İtalya|DF|1997|32|Inter altyapısından yetişen sol bek.",
+"Yann Sommer|Inter|İsviçre|KL|1988|1|Bayern Münih ve Mönchengladbach’ta oynadı.",
+"Piotr Zieliński|Inter|Polonya|OS|1994|7|Napoli’den Inter’e geçti.",
+"Lorenzo Pellegrini|Roma|İtalya|OS|1996|7|Roma altyapısından yetişti, kaptanlık yaptı.",
+"Artem Dovbyk|Roma|Ukrayna|FV|1997|11|Girona’dan Roma’ya geçti.",
+"Folarin Balogun|Monaco|ABD|FV|2001|9|Arsenal altyapısından yetişti.",
+"Youssef En-Nesyri|Fenerbahçe|Fas|FV|1997|19|Sevilla’dan Fenerbahçe’ye geçti.",
+"Orkun Kökçü|Beşiktaş|Türkiye|OS|2000|10|Feyenoord ve Benfica’da oynadı.",
+"Lucas Torreira|Galatasaray|Uruguay|OS|1996|34|Arsenal ve Fiorentina’da oynadı.",
+"Wilfried Singo|Galatasaray|Fildişi Sahili|DF|2000|90|Torino ve Monaco’da oynadı.",
+"Leroy Sané|Galatasaray|Almanya|FV|1996|10|Schalke, Manchester City ve Bayern’de oynadı.",
+"Zeki Çelik|Roma|Türkiye|DF|1997|19|Lille’den Roma’ya geçti."
 ];
-const P=RAW.map(s=>{const a=s.split("|");return{name:a[0],club:a[1],nat:a[2],pos:a[3],by:+a[4],age:YEAR-a[4],num:+a[5],h:[a[6],a[7]],league:leagueOf[a[1]]}});
+/* Kayıt biçimi: ad|kulüp|uyruk|mevki(KL/DF/OS/FV)|doğum yılı|forma no|ipucu1|ipucu2(isteğe bağlı)
+   Kulüpsüz oyuncu için kulüp alanına "Kulüpsüz / Serbest" yaz. Geçersiz kayıtlar atlanır, oyun çökmez. */
+function parsePlayer(x){
+  const a=String(x).split("|");if(a.length<7)return null;
+  const by=+a[4],num=+a[5],club=a[1].trim();
+  if(!a[0].trim()||!club||!a[2].trim()||!["KL","DF","OS","FV"].includes(a[3])||!(by>1960&&by<2012)||!(num>=0&&num<=99)||!a[6].trim())return null;
+  return{name:a[0].trim(),club,nat:a[2].trim(),pos:a[3],by,age:YEAR-by,num,h:[a[6],a[7]].filter(Boolean),league:leagueOf[club]||"Diğer"};
+}
+function parseList(arr){
+  const out=[],seen=new Set();
+  arr.forEach(x=>{const p=parsePlayer(x);if(!p){console.warn("Geçersiz oyuncu kaydı atlandı:",x);return}if(seen.has(p.name))return;seen.add(p.name);out.push(p)});
+  return out;
+}
+let P=parseList(RAW),pendingP=null;
+/* ===== Harici veri: players.json (varsa yerleşik listenin üstüne biner, yoksa yerleşik liste kullanılır) =====
+   players.json biçimi: {"surum":"...","oyuncular":["ad|kulüp|..."],"kaldir":["Silinecek Oyuncu Adı"]}
+   Aynı adlı kayıt yerleşik olanı günceller; yeni ad eklenir. Dosya yoksa/bozuksa sessizce yedek liste kullanılır. */
+const VERI={dosya:"players.json",transfermarktDene:false};
+async function loadExternal(){
+  try{
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),4000);
+    const r=await fetch(VERI.dosya,{cache:"no-cache",signal:ctl.signal});clearTimeout(t);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const d=await r.json(),ext=parseList(Array.isArray(d)?d:(d.oyuncular||[]));
+    if(!ext.length)throw new Error("Geçerli kayıt yok");
+    const map=new Map(P.map(p=>[p.name,p]));
+    ext.forEach(p=>map.set(p.name,p));
+    (d.kaldir||[]).forEach(n=>map.delete(n));
+    pendingP=[...map.values()];
+    if(!secret){P=pendingP;pendingP=null;homeStats()} // devam eden tur varsa değişiklik sonraki turda uygulanır
+  }catch(e){console.info("players.json kullanılamadı, yerleşik liste kullanılıyor:",e.message||e)}
+  if(VERI.transfermarktDene)tryTransfermarkt();
+}
+/* Transfermarkt denemesi (varsayılan KAPALI): tarayıcıdan doğrudan çekim CORS/bot koruması nedeniyle genellikle başarısız olur
+   ve ziyaretçinin IP’sini üçüncü tarafa açar. Başarısızlık oyunu etkilemez; veri güncellemesi için players.json kullan. */
+async function tryTransfermarkt(){
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+    const r=await fetch("https://www.transfermarkt.com.tr/",{mode:"cors",signal:c.signal});clearTimeout(t);
+    console.info("Transfermarkt yanıtı:",r.status,"(otomatik ayrıştırma yok; veriyi players.json ile güncelle)");
+  }catch(e){console.info("Transfermarkt doğrudan çekilemedi (CORS/ağ), yerleşik veri kullanılıyor.")}
+}
 const POS={KL:"Kaleci",DF:"Defans",OS:"Orta saha",FV:"Forvet"};
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").toLowerCase();
 const $=id=>document.getElementById(id);
-let secret,guesses,hints,over,sel=-1,matches=[];
+let secret,guesses,hints,over,sel=-1,matches=[],fx="";
 const seenPlayers=[];let wins=0,played=0,streak=0;
 
 function buildHints(p){
   const parts=p.name.split(" "),last=parts[parts.length-1],dec=Math.floor(p.by/10)*10;
-  return[...p.h,
+  return[...p.h.filter(Boolean),
     "Adı soyadı boşluklar hariç "+p.name.replace(/\s/g,"").length+" harften oluşuyor.",
     "Soyadı “"+last[0].toUpperCase()+"” harfiyle başlıyor.",
     "Doğum yılı "+dec+"–"+(dec+9)+" aralığında.",
     "Oynadığı lig: "+p.league+".",
-    "Baş harfleri: "+parts.map(w=>w[0].toUpperCase()+".").join(" ")];
+    "Baş harfleri: "+parts.map(w=>w[0].toUpperCase()+".").join(" "),
+    "Uyruğunun adı “"+p.nat[0].toUpperCase()+"” harfiyle başlıyor."];
 }
 function newRound(){
-  let pool=P.map((_,i)=>i).filter(i=>!seenPlayers.includes(i));
-  if(!pool.length){const last=seenPlayers[seenPlayers.length-1];seenPlayers.length=0;pool=P.map((_,i)=>i).filter(i=>i!==last);}
+  if(pendingP){P=pendingP;pendingP=null}
+  fx="";
+  let pool=P.map((_,i)=>i).filter(i=>!seenPlayers.includes(P[i].name));
+  if(!pool.length){const last=seenPlayers[seenPlayers.length-1];seenPlayers.length=0;pool=P.map((_,i)=>i).filter(i=>P[i].name!==last);}
   const i=pool[Math.floor(Math.random()*pool.length)];
-  seenPlayers.push(i);secret=P[i];guesses=[];hints=buildHints(secret);over=false;
+  seenPlayers.push(P[i].name);secret=P[i];guesses=[];hints=buildHints(secret);over=false;
   $("ov").classList.remove("show");$("q").value="";$("q").disabled=false;closeList();render();$("q").focus();
 }
 function cmp(g){
@@ -322,9 +491,14 @@ function cmp(g){
 function guess(i){
   if(over)return;const g=P[i];if(guesses.includes(g))return;
   guesses.push(g);$("q").value="";closeList();
-  if(g===secret){over=true;wins++;played++;streak++;render();return end(true);}
-  if(guesses.length>=MAX){over=true;played++;streak=0;render();return end(false);}
-  render();
+  fx=g===secret?"win":"bad";
+  if(g===secret){over=true;wins++;played++;streak++;render();runFx();return end(true);}
+  if(guesses.length>=MAX){over=true;played++;streak=0;render();runFx();return end(false);}
+  render();runFx();
+}
+function runFx(){ // sarsılma efekti: animasyonu yeniden başlatır
+  const sc=document.querySelector(".scroll");if(!sc)return;
+  sc.classList.remove("shake");if(fx==="bad"){void sc.offsetWidth;sc.classList.add("shake")}
 }
 function render(){
   const wrong=guesses.filter(g=>g!==secret).length;
@@ -334,11 +508,11 @@ function render(){
   let h='<div class="hd">Oyuncu</div><div class="hd">Kulüp</div><div class="hd">Uyruk</div><div class="hd">Mevki</div><div class="hd">Yaş</div><div class="hd">Forma</div>';
   if(!guesses.length)h+='<div class="empty">Henüz tahmin yok. Bir futbolcu seç ve renkleri oku.</div>';
   for(let k=guesses.length-1;k>=0;k--){const g=guesses[k],c=cmp(g);
-    h+=`<div class="c n">${g.name}</div><div class="c ${c.club}">${g.club}<small>${g.league}</small></div><div class="c ${c.nat}">${g.nat}</div><div class="c ${c.pos}">${POS[g.pos]}</div><div class="c ${c.age}">${g.age}<span class="arr">${c.ageA}</span></div><div class="c ${c.num}">${g.num}<span class="arr">${c.numA}</span></div>`;}
+    h+=`<div class="c n ${k===guesses.length-1?fx:""}">${g.name}</div><div class="c ${c.club}">${g.club}<small>${g.league}</small></div><div class="c ${c.nat}">${g.nat}</div><div class="c ${c.pos}">${POS[g.pos]}</div><div class="c ${c.age}">${g.age}<span class="arr">${c.ageA}</span></div><div class="c ${c.num}">${g.num}<span class="arr">${c.numA}</span></div>`;}
   $("grid").innerHTML=h;
   let l="";
   for(let i=0;i<hints.length&&i<MAX-1;i++){
-    l+=i<wrong||over&&i<wrong?`<li><b>İpucu ${i+1}</b>${hints[i]}</li>`:`<li class="lock">${i===wrong&&!over?"Bir sonraki yanlış tahminde yeni ipucu açılacak.":"Kilitli ipucu"}</li>`;
+    l+=i<wrong?`<li class="${i===wrong-1&&fx==="bad"?"new":""}"><b>İpucu ${i+1}</b>${hints[i]}</li>`:`<li class="lock">${i===wrong&&!over?"Bir sonraki yanlış tahminde yeni ipucu açılacak.":"Kilitli ipucu"}</li>`;
   }
   $("hints").innerHTML=l;homeStats();
 }
@@ -474,7 +648,7 @@ kosullar:{t:"Kullanım Koşulları",h:`<p><i>Son güncelleme: ${SITE.tarih}</i><
 <h3>7. Uygulanacak hukuk</h3><p>Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda İstanbul mahkemeleri ve icra daireleri yetkilidir.</p>`},
 hakkinda:{t:"Hakkında",h:`<p>${SITE.ad}, ${SITE.konum} merkezli ${SITE.sahip} tarafından geliştirilen ve yönetilen, kişisel ve bağımsız bir web projesidir (${SITE.url}). Eğlence ve futbol bilgisi odaklı, ücretsiz bir tarayıcı oyunudur.</p>
 <p>Fikir basit: gizli bir futbolcu seçilir, sen de 8 tahminde onu bulmaya çalışırsın. Her tahminde kulüp, uyruk, mevki, yaş ve forma numarası renklerle ve oklarla karşılaştırılır. Her yanlış tahminde ayrıca Oyuncu Dosyası’nda yeni bir ipucu açılır: eski bir kulüp, milli takım bilgisi ya da kariyerden bir ayrıntı gibi.</p>
-<p>Oyuncu havuzu Premier Lig, La Liga, Serie A, Ligue 1, Bundesliga ve Süper Lig’den yaklaşık 90 yıldız futbolcuyu kapsar ve zamanla genişletilir. Veriler bilgilendirme ve oyun amaçlıdır, elle derlenmiştir ve hatalı ya da güncel olmayan bilgiler içerebilir. Site, hiçbir kulüp, lig veya oyuncuyla resmî bağlantı içinde değildir.</p>
+<p>Oyuncu havuzu Premier Lig, La Liga, Serie A, Ligue 1, Bundesliga, Süper Lig, Suudi Pro Lig ve MLS’ten, Messi ve Ronaldo gibi dünya yıldızlarını da içeren yüzlerce futbolcuyu kapsar ve zamanla genişletilir. Veriler bilgilendirme ve oyun amaçlıdır, elle derlenmiştir ve hatalı ya da güncel olmayan bilgiler içerebilir. Site, hiçbir kulüp, lig veya oyuncuyla resmî bağlantı içinde değildir.</p>
 <p>Siteyi ücretsiz tutmak için ileride reklam gösterilebilir. Reklam çerezleri her zaman senin onayına bağlıdır. Öneri ve hata bildirimlerin için <a href="mailto:${SITE.mail}">${SITE.mail}</a>.</p>`},
 iletisim:{t:"İletişim",h:`<p>${SITE.ad}, ${SITE.sahip} tarafından kişisel bir proje olarak yönetilmektedir. Konum: ${SITE.konum}.</p>
 <p>Oyunla ilgili öneri, hata bildirimi, telif talebi veya gizlilik ve kişisel veri talepleri için doğrudan şu adrese yazabilirsin:</p>
@@ -495,6 +669,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("lg").classList.r
 consent=readC();
 if(consent)applyConsent();else $("cb").hidden=false;
 show("home");
+loadExternal();
 </script>
 </body>
 </html>
