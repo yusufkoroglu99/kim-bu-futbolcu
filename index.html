@@ -511,15 +511,40 @@ const RAW=[
 ];
 /* Kayıt biçimi: ad|kulüp|uyruk|mevki(KL/DF/OS/FV)|doğum yılı|forma no|ipucu1|ipucu2(isteğe bağlı)
    Kulüpsüz oyuncu için kulüp alanına "Kulüpsüz / Serbest" yaz. Geçersiz kayıtlar atlanır, oyun çökmez. */
+/* Oyuncu kaydı iki biçimde okunur:
+   1) Yerleşik/yedek: "ad|kulüp|uyruk|mevki(KL/DF/OS/FV)|doğum yılı|forma no|ipucu1|ipucu2"
+   2) search_pool_clean.json şeması (nesne): id, ad, oyun_ad, uyruk, uyruk_tr, yas, mevki, pozisyon, kulup, kulup_oyun, lig (+ isteğe bağlı forma)
+   Forma numarası zorunlu değildir: yoksa num=null olur ve kayıt atlanmaz. */
+function nrm(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").toLowerCase()}
+const mkey=s=>nrm(s).replace(/[^a-z0-9]/g,"");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const POSKOD={KL:"Kaleci",DF:"Defans",OS:"Orta Saha",FV:"Forvet"};
+const POZ2KOD={"Kaleci":"KL","Stoper":"DF","Sağ Bek":"DF","Sol Bek":"DF","Defans":"DF","Ön Libero":"OS","Orta Saha":"OS","On Numara":"OS","Forvet":"FV","Sağ Kanat":"FV","Sol Kanat":"FV"};
+function finish(p){p.mk=mkey(p.name);if(!p.sk)p.sk=p.mk; // sk: arama havuzu anahtarı (yeniden adlandırılsa da değişmez)
+  p.q=nrm([p.name,p.ad,p.club,p.league,p.pozisyon].join(" "));return p}
+function parseObj(o){
+  const name=String(o.oyun_ad||o.ad||"").trim(),ad=String(o.ad||name).trim(),club=String(o.kulup_oyun||o.kulup||"").trim(),age=Number(o.yas);
+  let nats=Array.isArray(o.uyruk_tr)?o.uyruk_tr:Array.isArray(o.uyruk)?o.uyruk:(typeof o.uyruk==="string"?[o.uyruk]:[]);
+  nats=nats.map(n=>String(n).trim()).filter(Boolean);
+  const poz=String(o.pozisyon||"").trim();let pos=POSKOD[o.mevki]?o.mevki:POZ2KOD[poz];
+  if(!name||!club||!nats.length||!pos||!(age>=14&&age<=50))return null;
+  const f=o.forma!==undefined?o.forma:o.num,n=(f===null||f===undefined||f==="")?NaN:Number(f);
+  return finish({id:String(o.id||mkey(name)),name,ad,club,nats,nat:nats[0],pos,pozisyon:poz||POSKOD[pos],age,by:YEAR-age,
+    num:(Number.isFinite(n)&&n>=0&&n<=99)?n:null,h:Array.isArray(o.ipuclari)?o.ipuclari.filter(Boolean):[],league:String(o.lig||leagueOf[club]||"Diğer"),ext:true});
+}
 function parsePlayer(x){
+  if(x&&typeof x==="object")return parseObj(x);
   const a=String(x).split("|");if(a.length<7)return null;
   const by=+a[4],num=+a[5],club=a[1].trim();
   if(!a[0].trim()||!club||!a[2].trim()||!["KL","DF","OS","FV"].includes(a[3])||!(by>1960&&by<2012)||!(num>=0&&num<=99)||!a[6].trim())return null;
-  return{name:a[0].trim(),club,nat:a[2].trim(),pos:a[3],by,age:YEAR-by,num,h:[a[6],a[7]].filter(Boolean),league:leagueOf[club]||"Diğer"};
+  const name=a[0].trim();
+  return finish({id:mkey(name),name,ad:name,club,nats:[a[2].trim()],nat:a[2].trim(),pos:a[3],pozisyon:POSKOD[a[3]],by,age:YEAR-by,num,h:[a[6],a[7]].filter(Boolean),league:leagueOf[club]||"Diğer"});
 }
 function parseList(arr){
   const out=[],seen=new Set();
-  arr.forEach(x=>{const p=parsePlayer(x);if(!p){console.warn("Geçersiz oyuncu kaydı atlandı:",x);return}if(seen.has(p.name))return;seen.add(p.name);out.push(p)});
+  let bad=0;
+  arr.forEach(x=>{const p=parsePlayer(x);if(!p){bad++;if(bad<=5)console.warn("Geçersiz oyuncu kaydı atlandı:",x);return}if(seen.has(p.name))return;seen.add(p.name);out.push(p)});
+  if(bad>5)console.warn("Toplam geçersiz kayıt:",bad);
   return out;
 }
 let P=parseList(RAW),pendingP=null,targetSet=null,searchSet=null; // targetPool: gizli oyuncu olabilecek adlar, searchPool: tahmin listesinde çıkacak adlar (isteğe bağlı)
@@ -534,12 +559,20 @@ async function loadExternal(){
     if(!r.ok)throw new Error("HTTP "+r.status);
     const d=await r.json(),ext=parseList(Array.isArray(d)?d:(d.oyuncular||[]));
     if(!ext.length)throw new Error("Geçerli kayıt yok");
-    const map=new Map(P.map(p=>[p.name,p]));
-    ext.forEach(p=>map.set(p.name,p));
-    (d.kaldir||[]).forEach(n=>map.delete(n));
+    /* Birleştirme anahtarı: aksan/noktalama duyarsız ad. Aynı kişi yerleşik listede varsa kulüp/yaş/uyruk/mevki dış veriden gelir;
+       yerleşik ad, forma numarası ve özel ipuçları korunur. Yaş farkı >2 ise farklı kişi sayılır ve "Ad (Kulüp)" ile ayrılır. */
+    const map=new Map(P.map(p=>[p.mk,p]));
+    ext.forEach(p=>{
+      const old=map.get(p.mk);
+      if(!old){map.set(p.mk,p);return}
+      if(!old.ext&&Math.abs(old.age-p.age)<=2){map.set(p.mk,finish({...p,name:old.name,num:p.num!==null?p.num:old.num,h:old.h.length?old.h:p.h,ext:false}));return}
+      if(old.ext&&old.id===p.id){map.set(p.mk,p);return} // aynı kayıt yeniden yüklendi: üzerine yaz, çoğaltma
+      p.name=p.name+" ("+p.club+")";finish(p);if(!map.has(p.mk))map.set(p.mk,p);
+    });
+    (d.kaldir||[]).forEach(n=>map.delete(mkey(n)));
     if(d&&!Array.isArray(d)){
-      if(Array.isArray(d.targetPool)&&d.targetPool.length)targetSet=new Set(d.targetPool);
-      if(Array.isArray(d.searchPool)&&d.searchPool.length)searchSet=new Set(d.searchPool);
+      if(Array.isArray(d.targetPool)&&d.targetPool.length)targetSet=new Set(d.targetPool.map(mkey));
+      if(Array.isArray(d.searchPool)&&d.searchPool.length)searchSet=new Set(d.searchPool.map(mkey));
     }
     pendingP=[...map.values()];
     if(!secret){P=pendingP;pendingP=null;homeStats()} // devam eden tur varsa değişiklik sonraki turda uygulanır
@@ -557,26 +590,29 @@ async function tryTransfermarkt(){
 const POS={KL:"Kaleci",DF:"Defans",OS:"Orta saha",FV:"Forvet"};
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").toLowerCase();
 const $=id=>document.getElementById(id);
-let secret,guesses,hints,over,sel=-1,matches=[],fx="";
+let secret,guesses=[],hints=[],over=false,sel=-1,matches=[],fx="";
 const seenPlayers=[];let wins=0,played=0,streak=0;
 
 function buildHints(p){
-  const parts=p.name.split(" "),last=parts[parts.length-1],dec=Math.floor(p.by/10)*10;
+  const parts=p.ad.split(" ").filter(Boolean),last=parts[parts.length-1],dec=Math.floor(p.by/10)*10;
   return[...p.h.filter(Boolean),
-    "Adı soyadı boşluklar hariç "+p.name.replace(/\s/g,"").length+" harften oluşuyor.",
+    "Adı soyadı boşluklar hariç "+p.ad.replace(/\s/g,"").length+" harften oluşuyor.",
     "Soyadı “"+last[0].toUpperCase()+"” harfiyle başlıyor.",
     "Doğum yılı "+dec+"–"+(dec+9)+" aralığında.",
     "Oynadığı lig: "+p.league+".",
     "Baş harfleri: "+parts.map(w=>w[0].toUpperCase()+".").join(" "),
-    "Uyruğunun adı “"+p.nat[0].toUpperCase()+"” harfiyle başlıyor."];
+    "Uyruğunun adı “"+p.nats[0][0].toUpperCase()+"” harfiyle başlıyor.",
+    "Ayrıntılı mevkisi: "+p.pozisyon+"."];
 }
 /* Dokunmatik cihazlarda klavye kendiliğinden açılıp ekranı kapatmasın */
 function focusQ(){if(!window.matchMedia("(hover:none)").matches)$("q").focus()}
+let _tcP=null,_tcS=null,_tc=0;
+function targetCount(){if(_tcP!==P||_tcS!==targetSet){_tcP=P;_tcS=targetSet;_tc=targetSet?(P.filter(p=>targetSet.has(p.mk)).length||P.length):P.length}return _tc}
 function newRound(){
   if(pendingP){P=pendingP;pendingP=null}
   fx="";
-  let pool=P.map((_,i)=>i).filter(i=>!seenPlayers.includes(P[i].name)&&(!targetSet||targetSet.has(P[i].name)));
-  if(!pool.length){const last=seenPlayers[seenPlayers.length-1];seenPlayers.length=0;pool=P.map((_,i)=>i).filter(i=>P[i].name!==last&&(!targetSet||targetSet.has(P[i].name)));}
+  let pool=P.map((_,i)=>i).filter(i=>!seenPlayers.includes(P[i].name)&&(!targetSet||targetSet.has(P[i].mk)));
+  if(!pool.length){const last=seenPlayers[seenPlayers.length-1];seenPlayers.length=0;pool=P.map((_,i)=>i).filter(i=>P[i].name!==last&&(!targetSet||targetSet.has(P[i].mk)));}
   if(!pool.length)pool=P.map((_,i)=>i);
   const i=pool[Math.floor(Math.random()*pool.length)];
   seenPlayers.push(P[i].name);secret=P[i];guesses=[];hints=buildHints(secret);over=false;
@@ -585,8 +621,12 @@ function newRound(){
 function cmp(g){
   const club=g.club===secret.club?"g":g.league===secret.league?"a":"x";
   const arr=(a,b)=>a===b?"":b>a?"↑":"↓";
-  return{club,nat:g.nat===secret.nat?"g":"x",pos:g.pos===secret.pos?"g":"x",
-    age:g.age===secret.age?"g":"x",ageA:arr(g.age,secret.age),num:g.num===secret.num?"g":"x",numA:arr(g.num,secret.num)};
+  const common=g.nats.filter(n=>secret.nats.includes(n)).length;
+  const nat=!common?"x":(common===g.nats.length&&common===secret.nats.length?"g":"a"); // tam eşleşme yeşil, kısmi ortaklık sarı
+  const pos=g.pozisyon===secret.pozisyon?"g":g.pos===secret.pos?"a":"x"; // aynı pozisyon yeşil, aynı mevki grubu sarı
+  const both=g.num!==null&&g.num!==undefined&&secret.num!==null&&secret.num!==undefined; // forma yoksa karşılaştırma yapılmaz
+  return{club,nat,pos,age:g.age===secret.age?"g":"x",ageA:arr(g.age,secret.age),
+    num:both?(g.num===secret.num?"g":"x"):"x",numA:both?arr(g.num,secret.num):""};
 }
 function guess(i){
   if(over)return;const g=P[i];if(guesses.includes(g))return;
@@ -604,11 +644,11 @@ function render(){
   const wrong=guesses.filter(g=>g!==secret).length;
   $("dots").innerHTML=Array.from({length:MAX},(_,i)=>`<i class="dot ${i<guesses.length?(over&&guesses[i]===secret?"win":"used"):""} ${i===guesses.length-1?"fresh":""}"></i>`).join("");
   $("left").textContent=(MAX-guesses.length)+" tahmin hakkı kaldı";
-  $("stat").textContent="Galibiyet "+wins+"/"+played+" · Seri "+streak+" · Havuz "+seenPlayers.length+"/"+P.length;
+  $("stat").textContent="Galibiyet "+wins+"/"+played+" · Seri "+streak+" · Havuz "+seenPlayers.length+"/"+targetCount();
   let h='<div class="hd">Oyuncu</div><div class="hd">Kulüp</div><div class="hd">Uyruk</div><div class="hd">Mevki</div><div class="hd">Yaş</div><div class="hd">Forma</div>';
   if(!guesses.length)h+='<div class="empty">Henüz tahmin yok. Bir futbolcu seç ve renkleri oku.</div>';
   for(let k=guesses.length-1;k>=0;k--){const g=guesses[k],c=cmp(g);
-    h+=`<div class="row ${k===guesses.length-1&&fx?"fresh":""}"><div class="c n ${k===guesses.length-1?fx:""}">${g.name}</div><div class="c ${c.club}" data-l="Kulüp">${g.club}<small>${g.league}</small></div><div class="c ${c.nat}" data-l="Uyruk">${g.nat}</div><div class="c ${c.pos}" data-l="Mevki">${POS[g.pos]}</div><div class="c ${c.age}" data-l="Yaş">${g.age}<span class="arr">${c.ageA}</span></div><div class="c ${c.num}" data-l="Forma">${g.num}<span class="arr">${c.numA}</span></div></div>`;}
+    h+=`<div class="row ${k===guesses.length-1&&fx?"fresh":""}"><div class="c n ${k===guesses.length-1?fx:""}">${esc(g.name)}</div><div class="c ${c.club}" data-l="Kulüp">${esc(g.club)}<small>${esc(g.league)}</small></div><div class="c ${c.nat}" data-l="Uyruk">${esc(g.nats.join(" / "))}</div><div class="c ${c.pos}" data-l="Mevki">${esc(g.pozisyon)}</div><div class="c ${c.age}" data-l="Yaş">${g.age}<span class="arr">${c.ageA}</span></div><div class="c ${c.num}" data-l="Forma">${g.num===null||g.num===undefined?"—":g.num}<span class="arr">${c.numA}</span></div></div>`;}
   $("grid").innerHTML=h;
   let l="";
   for(let i=0;i<hints.length&&i<MAX-1;i++){
@@ -621,19 +661,29 @@ function end(win){
   $("modal").className="modal "+(win?"w":"l");
   $("mt").textContent=win?"Tebrikler! Bildin 🎉":"Hakların bitti";
   $("mn").textContent=secret.name;
-  $("mg").innerHTML=[secret.club,secret.league,secret.nat,POS[secret.pos],secret.age+" yaş","Forma "+secret.num].map(t=>`<span>${t}</span>`).join("");
+  $("mg").innerHTML=[secret.club,secret.league,secret.nats.join(" / "),secret.pozisyon,secret.age+" yaş"].concat(secret.num!==null&&secret.num!==undefined?["Forma "+secret.num]:[]).map(t=>`<span>${esc(t)}</span>`).join("");
   $("ms").textContent=(win?guesses.length+" tahminde buldun":"8 tahminde bulamadın")+" · Açılan ipucu: "+wrong+"/"+(MAX-1)+" · Kalan hak: "+(MAX-guesses.length);
   $("q").disabled=true;$("ov").classList.add("show");$("again").focus();
 }
 function closeList(){$("list").hidden=true;sel=-1;matches=[]}
 function search(){
-  const v=norm($("q").value.trim());if(!v)return closeList();
-  matches=P.map((p,i)=>i).filter(i=>!guesses.includes(P[i])&&(!searchSet||searchSet.has(P[i].name)||(targetSet&&targetSet.has(P[i].name)))&&(norm(P[i].name).includes(v)||norm(P[i].club).includes(v))).slice(0,8);
+  const v=nrm($("q").value.trim());if(!v)return closeList();
+  const toks=v.split(/\s+/).filter(Boolean),sc=[];
+  for(let i=0;i<P.length;i++){
+    const p=P[i];
+    if(guesses.includes(p))continue;
+    if(searchSet&&!searchSet.has(p.sk)&&!(targetSet&&targetSet.has(p.mk)))continue;
+    if(!toks.every(t=>p.q.includes(t)))continue; // oyun_ad, ad, kulüp, lig ve pozisyon üzerinden arama
+    const nm=nrm(p.name);
+    sc.push([nm.startsWith(toks[0])?0:nm.includes(" "+toks[0])?1:2,p.name.length,i]);
+  }
+  sc.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  matches=sc.slice(0,8).map(t=>t[2]);
   sel=matches.length?0:-1;drawList();
 }
 function drawList(){
   const L=$("list");L.hidden=false;
-  L.innerHTML=matches.length?matches.map((i,k)=>`<div class="opt ${k===sel?"on":""}" role="option" tabindex="-1" data-i="${i}">${P[i].name}<span>${P[i].club}</span></div>`).join(""):'<div class="opt"><span>Eşleşen futbolcu bulunamadı.</span></div>';
+  L.innerHTML=matches.length?matches.map((i,k)=>`<div class="opt ${k===sel?"on":""}" role="option" tabindex="-1" data-i="${i}">${esc(P[i].name)}<span>${esc(P[i].club)} · ${esc(P[i].league)}</span></div>`).join(""):'<div class="opt"><span>Eşleşen futbolcu bulunamadı.</span></div>';
 }
 $("q").addEventListener("input",search);
 $("q").addEventListener("keydown",e=>{
